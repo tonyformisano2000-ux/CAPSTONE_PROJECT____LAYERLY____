@@ -1,10 +1,23 @@
 # Layerly — Sprint di miglioramento
 
 Obiettivo: rendere Layerly presentabile ai recruiter (il link è già nei CV e nelle cover letter).
-**Piano aggiornato (22 nov 2026):**
-1. **Adesso:** sessioni 1–4 = tutti i bloccanti (B1–B10) più V1 e V2. Obiettivo: metà dicembre.
-2. **Poi:** pausa da Layerly e portfolio fotografico in versione ridotta, scritto a mano (fine gennaio).
-3. **Da febbraio:** Layerly a tempo pieno: sessioni 5–7 (stile, mobile, README) e poi verso un sito vero.
+**Piano aggiornato (7 dic 2026):**
+1. **8–15 dicembre, periodo intensivo:** solo Layerly + candidature (20' di esercizi lun e mer). Bloccanti ridotti al minimo: quello che non funziona e si può costruire più tardi si **nasconde**. Data di fine fissa: quello che non è chiuso il 17 dicembre passa alla fase 2.
+2. **Dal 21 dicembre, nuovo schema:** lun–mer esercizi + portfolio fotografico scritto a mano; gio una issue di Layerly (visibili e `Later`, terminale); ven–sab quiz + candidature.
+3. **Più avanti:** stile e mobile di Layerly scritti a mano (sessioni 5–6), README completo (sessione 7), poi verso un sito vero.
+
+Ordine scelto (7 dic): **dalle issue più facili e veloci alle più complesse**. Una issue = un branch = una PR.
+
+| Giorno | Layerly |
+|---|---|
+| Lun 7 | B12: commit, PR, merge |
+| Mar 8 | **B14**: è già nel branch di B12, quindi arriva su `main` con il merge di #5 → aprire la issue, citare la PR e chiuderla · **aprire tutte le issue bloccanti** (B3, B4, B5, B6, B7, B8, B9) · se avanza tempo: **B9** |
+| Mer 9 | **B9** (se non fatta) · **B6** nascondere la searchbar · **B5** nascondere Library e il suo link |
+| Gio 10 | **B3** nascondere commenti e rating finti · **B8** card cliccabili |
+| Lun 14 | **B4** Personal info in sola lettura · **B7** validazione di login e registrazione |
+| Mar 15 | **B11** ordine con carrello vuoto (frontend + validazione backend) · controllo finale del sito online |
+
+Dal più facile al più complesso: B9 → B6 → B5 → B3 → B8 → B4 → B7 → B11.
 
 Prima della prima modifica: tag `v1.0-capstone` sull'ultimo commit del capstone, così la versione consegnata resta linkabile.
 
@@ -149,14 +162,22 @@ Durante il lavoro ti verranno nuove idee: è normale. **Non le implementi subito
 |---|---|---|
 | B1 | L'acquisto senza login blocca l'app senza messaggio → deve portare al login **conservando il carrello** e poi tornare al pagamento | M |
 | B2 | Il carrello non segue il login (resta tra un account e l'altro). Regola: da ospite il carrello è permesso; al login resta; al **logout si svuota** | M |
-| B3 | Commenti e rating finti → controller, collegamento al frontend, ricalcolo della media | L |
-| B4 | Profilo che non salva → `PUT /users/me` | M |
-| B5 | Library e Purchase History: dati veri (titolo, miniatura, link al dettaglio); **nascondere la tab Saved**; "Purchased" coerente con Purchase History | M |
-| B6 | Searchbar non funzionante → ricerca base per titolo/tag (oppure toglierla) | M |
+| B3 | Commenti e rating finti → **per ora nascondere** la sezione commenti e il rating finto (dettaglio e card); la versione completa (controller, frontend, media) è rinviata a `Later` (decisione del 7 dic) | S |
+| B4 | Profilo che non salva → **per ora** Personal info in sola lettura (niente "Save changes" che non salva); `PUT /users/me` in `Later` | S |
+| B5 | Library con dati finti → **nascondere** la pagina Library e il suo link; Purchase History con titolo e miniatura passa ai visibili (V11) | S |
+| B6 | Searchbar non funzionante → **nasconderla**; la ricerca funzionante torna con la pagina di ricerca in `Later` | S |
 | B7 | Login e registrazione: messaggi di errore chiari; nome e cognome senza numeri; email validata **anche nel backend** | S |
 | B8 | Card della homepage non cliccabili | S |
 | B9 | Testi segnaposto nel footer; placeholder della carta che sembra un IBAN; testi non in inglese | S |
-| B10 | Upload di un design: nessun caricamento e alert del browser → spinner + messaggio nella pagina | S |
+
+Trovati durante lo sprint:
+
+| ID | Problema | Peso |
+|---|---|---|
+| B11 (#4) | Ordine creato con il carrello vuoto: nessun controllo su `/payment`, il backend salva un ordine da 0 € (`designIds` assente → NPE → 500) | S |
+| B12 (#5) | 🔒 `GET /orders/customer/{id}`: chiunque sia loggato legge gli ordini altrui (IDOR) → `GET /orders/me`; in più un solo modo di leggere l'utente loggato (`@AuthenticationPrincipal User`) | M |
+| B13 (#6) | 🔒 `GET /users` e `/users/{id}` pubblici restituiscono l'email di tutti, clienti compresi → `PublicUserDTO`, solo designer | S |
+| B14 (nessuna issue) | `PersistGate` vuoto in `main.tsx`: l'app partiva prima che redux-persist ripristinasse token e carrello (rischio: F5 su `/payment` da loggato → login) | S |
 
 Nota sull'email: `cazzo@cazzo.com` ha un **formato valido**. Nessuna validazione può bloccarla; la soluzione vera è la verifica via email, che va in "Later".
 
@@ -169,23 +190,28 @@ Nota sull'email: `cazzo@cazzo.com` ha un **formato valido**. Nessuna validazione
 | V4 | Nuovo design delle card: hover, `cursor: pointer` su tutto ciò che è cliccabile, rating in stelle **uguale** su card e dettaglio, rating visibile anche nelle card del profilo, togliere l'icona dell'occhio, icona che cambia quando il design è nel carrello |
 | V5 | Allineamenti: carrello e login nella navbar, "published on … by …" nel dettaglio, la X dentro l'avviso rosso, bottoni attaccati al footer ("Save changes", "Keep exploring"), iniziali maiuscole |
 | V6 | Bottone search della searchbar da ridisegnare |
-| V7 | Spinner tra una chiamata API e l'altra (in generale) |
+| V7 | Spinner tra una chiamata API e l'altra (in generale); anche il `loading` di `PersistGate` in `main.tsx` (oggi assente); upload di un design: spinner + messaggio nella pagina invece dell'`alert()` (era B10) |
 | V8 | Dettaglio con foto verticale: la selezione delle foto esce dal viewport |
 | V9 | Pagina designer: placeholder quando è vuota, descrizione a destra del nome, box che separa la sezione designs, sfumatura tra sfondo e box info |
 | V10 | Mobile: searchbar come icona accanto al carrello (o su una riga sotto); form di login più largo; margine sopra il titolo di Personal info; Order Summary in alto e a tutta larghezza, con prezzo, nome ed € allineati; carosello della home più basso; dettaglio con carosello in alto, info sotto, "published on" sotto "more about my design", miniatura cliccabile del designer |
+| V11 | Purchase History: titolo, miniatura e link al dettaglio per ogni acquisto, invece di "ORDER #n (PAID)" (`OrderResponseDTO` con i prodotti; attenzione alla `LazyInitializationException`) (era B5) |
 
 ### ⚪ Fuori dallo sprint: milestone `Later`, label `enhancement` → README "Miglioramenti previsti"
-- Pagina di ricerca dedicata con filtri (tag, designer, titolo/descrizione, posizione)
-- Saved / wishlist (richiede entity, migration ed endpoint)
+- Ricerca funzionante (backend `GET /designs?q=`, searchbar di nuovo visibile) e pagina di ricerca dedicata con filtri (tag, designer, titolo/descrizione, posizione) (B6 completa)
+- Modifica del profilo: `PUT /users/me` con DTO in ingresso, Personal info di nuovo modificabile (B4 completa)
+- Library con dati veri e Saved / wishlist (richiede entity, migration ed endpoint) (B5 completa)
 - Personalizzazione del profilo designer (colori, font, sfondi, animazioni)
 - Passaggio profilo utente ↔ designer e PRO ↔ AMATORIAL dal profilo
 - Il designer cambia la propria foto di sfondo
 - Selettore lingua (spagnolo)
 - "Buy now" e "View cart" accanto ad "Add to cart"
+- Commenti e rating completi: `CommentController` (GET/POST `/designs/{id}/comments`), collegamento al frontend al posto di `mockComments.ts`, ricalcolo di `Design.rating` (era B3, rinviata il 7 dic)
 - Bottone commenti sulle card (le card portano già al dettaglio)
 - Freccia "indietro" o breadcrumb
 - Verifica dell'email in registrazione
 - Token scaduto: gestire 401/403 in apiClient con logout e redirect al login
+- **B15** Errori 404: gli URL inesistenti rispondono **500 "Something went wrong"** invece di 404, perché `@ExceptionHandler(Exception.class)` in `GlobalExceptionHandler` intercetta anche `NoResourceFoundException` di Spring → handler dedicato che risponde 404 (peso S; issue da aprire con label `bug`, `backend`, milestone `Later`)
+- Account demo pubblici (password `password123` nel `DataSeeder`, repo pubblica): permessi limitati o reset periodico dei dati demo
 
 ---
 
@@ -301,25 +327,28 @@ Da incollare o ricordare all'inizio di ogni sessione:
 
 ## 7. Stato avanzamento
 
-Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare).
+Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare · ⚪ rinviato a `Later`).
 
 | ID | Stato | Branch / PR | Note |
 |---|---|---|---|
 | Sessione 0 | ✅ | — | pulizia DB test (utente 13), tag v1.0-capstone, piano committato, issue #1 #2 (23 nov) |
-| B1 (#1) | 🔄 | fix/guest-checkout · 03a7d95 | da testare in locale, poi push e PR |
-| B2 (#2) | 🔄 | fix/guest-checkout · 185478a | da testare in locale, poi push e PR |
-| B3 | ⬜ | | commenti e rating |
-| B4 | ⬜ | | PUT /users/me |
-| B5 | ⬜ | | Library e Purchase History |
-| B6 | ⬜ | | ricerca base |
+| B1 (#1) | ✅ | PR #3 | checkout da ospite → login → ritorno al pagamento; Alert sugli errori API |
+| B2 (#2) | ✅ | PR #3 | carrello svuotato al LOGOUT |
+| B3 | ⬜ | | ridotta: nascondere commenti e rating finti; versione completa in `Later` |
+| B4 | ⬜ | | ridotta: Personal info in sola lettura; PUT /users/me in `Later` |
+| B5 | ⬜ | | ridotta: nascondere Library; Purchase History → V11 |
+| B6 | ⬜ | | ridotta: nascondere la searchbar; ricerca in `Later` |
 | B7 | ⬜ | | validazione login/register |
 | B8 | ⬜ | | card cliccabili |
 | B9 | ⬜ | | footer, placeholder carta, testi in inglese |
-| B10 | ⬜ | | upload: spinner + messaggio |
-| B11 | ⬜ | | ordine con carrello vuoto: guard su /payment + validazione backend (400). Sessione 2 |
-| B12 | ⬜ | | 🔒 GET /orders/customer/{id}: chiunque loggato vede gli ordini altrui → GET /orders/me. Sessione 2 |
-| B13 | ⬜ | | 🔒 GET /users e /users/{id} pubblici restituiscono l'email di tutti → DTO pubblico senza email. Sessione 2 |
+| B10 | → V7 | | non bloccante: spinner dell'upload spostato nei visibili (V7) |
+| B11 (#4) | ⬜ | | ordine con carrello vuoto: guard su /payment + validazione backend (400). Sessione 2 |
+| B12 (#5) | 🔄 | fix/5-orders-me | GET /orders/me (dal più recente) + User entity come principal + refactor dei 3 service. Test superati il 7 dic (13 test API + upload, foto profilo, eliminazione, F5 su /payment); mancano PR e merge |
+| B13 (#6) | ✅ | fix/6-public-user-dto · f5c3875 | PublicUserDTO senza email, solo designer; il frontend non filtra più |
+| B14 | 🔄 | fix/5-orders-me · 1401db4 | `<App />` dentro `<PersistGate>`. Arriva su `main` con la PR di #5; l'8 dic aprire la issue, citare la PR e chiuderla |
+| B15 | ⚪ | | URL inesistenti → 500 invece di 404 (handler per `NoResourceFoundException`). Secondario: rinviato a `Later`, issue da aprire |
+| Banner | ✅ | fix/6-public-user-dto · 259f7de | banner rosso chiudibile sul risveglio di Render (~50 s), ricompare a ogni apertura |
 | V1 | ⬜ | | Fill demo data |
 | V2 | ⬜ | | autocompilazione nome/email al pagamento |
 | V3–V10 | ⬜ | | stile e mobile (sessioni 5–6) |
-| README | ⬜ | | sessione 7 |
+| README | 🔄 | d261251 | README minimo in root (link, stack, versioni); eliminato il README del template Vite. Versione completa: sessione 7 |
