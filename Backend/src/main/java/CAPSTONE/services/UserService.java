@@ -7,7 +7,6 @@ import CAPSTONE.enums.UserRole;
 import CAPSTONE.exceptions.ResourceNotFoundException;
 import CAPSTONE.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -38,18 +37,11 @@ public class UserService {
         return toPublicResponse(user);
     }
 
-    // La foto si aggiorna sempre sull'utente autenticato: nessun id dal client,
-    // cosi' non e' possibile cambiare l'immagine di un altro account.
-    public UserResponseDTO updateProfilePhoto(MultipartFile photo) {
-        User user = getCurrentAuthenticatedUser();
+    // La foto si aggiorna sempre sull'utente autenticato (passato dal controller):
+    // nessun id dal client, cosi' non e' possibile cambiare l'immagine di un altro account.
+    public UserResponseDTO updateProfilePhoto(User user, MultipartFile photo) {
         user.setProfilePhotoUrl(cloudinaryService.uploadImage(photo));
         return toResponse(userRepository.save(user));
-    }
-
-    private User getCurrentAuthenticatedUser() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Authenticated user not found"));
     }
 
     private UserResponseDTO toResponse(User user) {
