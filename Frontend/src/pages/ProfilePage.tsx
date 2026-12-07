@@ -99,7 +99,8 @@ const ProfilePage = () => {
 
   useEffect(() => {
     if (!currentUser) return;
-    apiFetch(`/orders/customer/${currentUser.id}`)
+    // il backend ricava l'utente dal token: nessun id nell'URL
+    apiFetch("/orders/me")
       .then(setOrders)
       .catch((err) => console.error(err));
   }, [currentUser]);

@@ -33,8 +33,10 @@ public class OrderService {
     @Autowired
     private UserRepository userRepository;
 
-    public List<OrderResponseDTO> getOrdersByCustomerId(Long customerId) {
-        return orderRepository.findByCustomerId(customerId)
+    // il cliente arriva dal controller (@AuthenticationPrincipal), mai da un id
+    // nell'URL: cosi' nessuno puo' leggere gli ordini di un altro utente
+    public List<OrderResponseDTO> getMyOrders(User customer) {
+        return orderRepository.findByCustomerIdOrderByCreatedAtDesc(customer.getId())
                 .stream()
                 .map(this::toResponse)
                 .toList();
