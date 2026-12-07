@@ -8,9 +8,7 @@ import CAPSTONE.exceptions.ForbiddenOperationException;
 import CAPSTONE.exceptions.ResourceNotFoundException;
 import CAPSTONE.repositories.DesignRepository;
 import CAPSTONE.repositories.OrderItemRepository;
-import CAPSTONE.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -68,15 +66,10 @@ public class DesignService {
     private CloudinaryService cloudinaryService;
 
     @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
     private OrderItemRepository orderItemRepository;
 
-    public DesignResponseDTO createDesign(String title, String subtitle, String technology,
+    public DesignResponseDTO createDesign(User designer, String title, String subtitle, String technology,
                                           String description, Double price, List<MultipartFile> photos) {
-        User currentUser = getCurrentAuthenticatedUser();
-
         List<String> uploadedUrls = photos.stream()
                 .map(cloudinaryService::uploadImage)
                 .toList();
@@ -89,7 +82,7 @@ public class DesignService {
         design.setPrice(price);
         design.setPhotoUrls(uploadedUrls);
         design.setRating(0.0);
-        design.setDesigner(currentUser);
+        design.setDesigner(designer);
         design.setPublishedAt(LocalDateTime.now());
         design.setStlFileUrl(""); // TODO: gestione upload STL separata se necessario
 
@@ -97,11 +90,10 @@ public class DesignService {
         return toResponse(saved);
     }
 
-    public void deleteDesign(Long id) {
+    public void deleteDesign(Long id, User currentUser) {
         Design design = designRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Design not found with id: " + id));
 
-        User currentUser = getCurrentAuthenticatedUser();
         if (!design.getDesigner().getId().equals(currentUser.getId())) {
             throw new ForbiddenOperationException("You can only delete designs you published yourself");
         }
@@ -114,10 +106,5 @@ public class DesignService {
         }
 
         designRepository.delete(design);
-    }
-
-    private User getCurrentAuthenticatedUser() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("Authenticated user not found"));
     }
 }
