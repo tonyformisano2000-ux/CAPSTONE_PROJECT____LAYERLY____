@@ -3,12 +3,19 @@ package CAPSTONE.entities;
 import CAPSTONE.enums.DesignerLevel;
 import CAPSTONE.enums.UserRole;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
 
+// L'entity e' anche il principal di Spring Security: JwtAuthFilter la mette nel
+// SecurityContext e i controller la ricevono con @AuthenticationPrincipal User
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -152,5 +159,22 @@ public class User {
 
     public void setDesignerLevel(DesignerLevel designerLevel) {
         this.designerLevel = designerLevel;
+    }
+
+    // UserDetails: il login avviene con l'email, quindi l'email e' lo username
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public String getPassword() {
+        return passwordHash;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
     }
 }
