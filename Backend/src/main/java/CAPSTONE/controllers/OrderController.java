@@ -22,8 +22,9 @@ public class OrderController {
     }
 
     @PostMapping
-    public OrderResponseDTO createOrder(@RequestBody CreateOrderRequest request) {
-        return orderService.createOrder(request.getDesignIds());
+    public OrderResponseDTO createOrder(@AuthenticationPrincipal User currentUser,
+                                        @RequestBody CreateOrderRequest request) {
+        return orderService.createOrder(currentUser, request.getDesignIds());
     }
 
     public static class CreateOrderRequest {
