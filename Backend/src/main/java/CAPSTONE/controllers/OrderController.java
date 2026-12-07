@@ -1,8 +1,10 @@
 package CAPSTONE.controllers;
 
 import CAPSTONE.dto.OrderResponseDTO;
+import CAPSTONE.entities.User;
 import CAPSTONE.services.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,14 +16,15 @@ public class OrderController {
     @Autowired
     private OrderService orderService;
 
-    @GetMapping("/customer/{customerId}")
-    public List<OrderResponseDTO> getOrdersByCustomer(@PathVariable Long customerId) {
-        return orderService.getOrdersByCustomerId(customerId);
+    @GetMapping("/me")
+    public List<OrderResponseDTO> getMyOrders(@AuthenticationPrincipal User currentUser) {
+        return orderService.getMyOrders(currentUser);
     }
 
     @PostMapping
-    public OrderResponseDTO createOrder(@RequestBody CreateOrderRequest request) {
-        return orderService.createOrder(request.getDesignIds());
+    public OrderResponseDTO createOrder(@AuthenticationPrincipal User currentUser,
+                                        @RequestBody CreateOrderRequest request) {
+        return orderService.createOrder(currentUser, request.getDesignIds());
     }
 
     public static class CreateOrderRequest {

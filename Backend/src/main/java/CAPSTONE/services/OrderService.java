@@ -10,9 +10,7 @@ import CAPSTONE.exceptions.ResourceNotFoundException;
 import CAPSTONE.repositories.DesignRepository;
 import CAPSTONE.repositories.OrderItemRepository;
 import CAPSTONE.repositories.OrderRepository;
-import CAPSTONE.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,19 +28,16 @@ public class OrderService {
     @Autowired
     private DesignRepository designRepository;
 
-    @Autowired
-    private UserRepository userRepository;
-
-    public List<OrderResponseDTO> getOrdersByCustomerId(Long customerId) {
-        return orderRepository.findByCustomerId(customerId)
+    // il cliente arriva dal controller (@AuthenticationPrincipal), mai da un id
+    // nell'URL: cosi' nessuno puo' leggere gli ordini di un altro utente
+    public List<OrderResponseDTO> getMyOrders(User customer) {
+        return orderRepository.findByCustomerIdOrderByCreatedAtDesc(customer.getId())
                 .stream()
                 .map(this::toResponse)
                 .toList();
     }
 
-    public OrderResponseDTO createOrder(List<Long> designIds) {
-        User customer = getCurrentAuthenticatedUser();
-
+    public OrderResponseDTO createOrder(User customer, List<Long> designIds) {
         List<Design> designs = designIds.stream()
                 .map(id -> designRepository.findById(id)
                         .orElseThrow(() -> new ResourceNotFoundException("Design not found with id: " + id)))
@@ -68,12 +63,6 @@ public class OrderService {
         }
 
         return toResponse(savedOrder);
-    }
-
-    private User getCurrentAuthenticatedUser() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Authenticated user not found"));
     }
 
     private OrderResponseDTO toResponse(Order order) {

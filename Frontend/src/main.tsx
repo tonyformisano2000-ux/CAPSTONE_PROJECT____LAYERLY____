@@ -8,7 +8,6 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import { Provider } from "react-redux";
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
-    <PersistGate persistor={persistedStore}></PersistGate>
-    <App />
+    <PersistGate persistor={persistedStore}><App /></PersistGate>
   </Provider>,
 );

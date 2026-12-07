@@ -1,9 +1,11 @@
 package CAPSTONE.controllers;
 
 import CAPSTONE.dto.DesignResponseDTO;
+import CAPSTONE.entities.User;
 import CAPSTONE.services.DesignService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -31,6 +33,7 @@ public class DesignController {
 
     @PostMapping(consumes = "multipart/form-data")
     public DesignResponseDTO createDesign(
+            @AuthenticationPrincipal User currentUser,
             @RequestParam String title,
             @RequestParam(required = false) String subtitle,
             @RequestParam String technology,
@@ -38,12 +41,12 @@ public class DesignController {
             @RequestParam Double price,
             @RequestParam("photos") List<MultipartFile> photos
     ) {
-        return designService.createDesign(title, subtitle, technology, description, price, photos);
+        return designService.createDesign(currentUser, title, subtitle, technology, description, price, photos);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteDesign(@PathVariable Long id) {
-        designService.deleteDesign(id);
+    public void deleteDesign(@PathVariable Long id, @AuthenticationPrincipal User currentUser) {
+        designService.deleteDesign(id, currentUser);
     }
 }
