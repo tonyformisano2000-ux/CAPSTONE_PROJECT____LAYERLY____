@@ -23,16 +23,19 @@ const paymentZod = z.object({
   address: z.string().trim().nonempty("Address field is empty"),
   city: z.string().trim().nonempty("City field is empty"),
   country: z.string().trim().nonempty("Country field is empty"),
+  // gli spazi vengono tolti prima della regex: "4242 4242 4242 4242" e
+  // "4242424242424242" sono entrambi validi
   cardNumber: z
     .string()
-    .regex(/^\d{16}$/, "card number must have at least 16 digits")
     .trim()
-    .nonempty("Card number field is empty"), //.regex(/^\d{16}$/ significa inserire esattamente 16 cifre numeriche, al contrario di length
+    .nonempty("Card number field is empty")
+    .transform((value) => value.replace(/\s/g, ""))
+    .pipe(z.string().regex(/^\d{16}$/, "Card number must be exactly 16 digits")), //.regex(/^\d{16}$/ significa inserire esattamente 16 cifre numeriche, al contrario di length
   cvc: z
     .string()
     .trim()
-    .regex(/^\d{3}$/, "CVC number must have at least 3 digits")
-    .nonempty("CVC field is empty"),
+    .nonempty("CVC field is empty")
+    .regex(/^\d{3}$/, "CVC must be exactly 3 digits"),
 });
 
 const PaymentPage = () => {
@@ -110,6 +113,9 @@ const PaymentPage = () => {
                     isInvalid={!!errors.fullName}
                     placeholder="Name and Surname"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.fullName?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
 
                 <Form.Group as={Col} controlId="formGridEmail">
@@ -117,8 +123,11 @@ const PaymentPage = () => {
                   <Form.Control
                     {...register("email")}
                     isInvalid={!!errors.email}
-                    placeholder="email"
+                    placeholder="you@example.com"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.email?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
               </Row>
               <Row>
@@ -129,6 +138,9 @@ const PaymentPage = () => {
                     isInvalid={!!errors.address}
                     placeholder="1234 Main St"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.address?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
 
                 <Form.Group className="mb-3 col-3" controlId="formGridCity">
@@ -138,6 +150,9 @@ const PaymentPage = () => {
                     isInvalid={!!errors.city}
                     placeholder="Rome"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.city?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3 col-3" controlId="formGridCountry">
                   <Form.Label>Country</Form.Label>
@@ -146,6 +161,9 @@ const PaymentPage = () => {
                     isInvalid={!!errors.country}
                     placeholder="Italy"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.country?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
               </Row>
               <Row>
@@ -154,13 +172,25 @@ const PaymentPage = () => {
                   <Form.Control
                     {...register("cardNumber")}
                     isInvalid={!!errors.cardNumber}
-                    placeholder="LTxx xxxx xxxx xx34"
+                    placeholder="1234 5678 9012 3456"
+                    inputMode="numeric"
                   />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.cardNumber?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
 
                 <Form.Group as={Col} controlId="formCardCVC">
                   <Form.Label>CVC</Form.Label>
-                  <Form.Control {...register("cvc")} isInvalid={!!errors.cvc} />
+                  <Form.Control
+                    {...register("cvc")}
+                    isInvalid={!!errors.cvc}
+                    placeholder="123"
+                    inputMode="numeric"
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.cvc?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
               </Row>
               <Row>
