@@ -39,9 +39,10 @@ const CatalogComponent = () => {
                   <Card.Body className="h-100 w-100 d-flex flex-column">
                     <Card.Title>{design.title}</Card.Title>
 
+                    {/* z-2: sta sopra lo stretched-link, quindi porta al designer e non al dettaglio */}
                     <Link
                       to={`/designer/${design.designerId}`}
-                      className="text-decoration-none"
+                      className="text-decoration-none position-relative z-2 align-self-start"
                     >
                       {design.designerName}
                     </Link>
@@ -60,21 +61,31 @@ const CatalogComponent = () => {
                   download for {design.price.toFixed(2)}€
                 </h6>
                 <div className="d-flex align-items-center">
+                  {/* button (non <i>) per la tastiera; z-2 per stare sopra lo stretched-link */}
                   {inTheCart.some((item) => item.designId === design.id) ? (
-                    <i
-                      className="btn p-0 border-0 bi bi-plus-circle-fill me-1 fs-4"
+                    <button
+                      type="button"
+                      className="btn p-0 border-0 me-1 fs-4 lh-1 position-relative z-2"
                       onClick={() => dispatch(removeFromCartAction(design.id))}
-                    />
+                      aria-label={`Remove ${design.title} from cart`}
+                    >
+                      <i className="bi bi-plus-circle-fill"></i>
+                    </button>
                   ) : (
-                    <i
-                      className="btn p-0 border-0 bi bi-plus-circle me-1 fs-4"
+                    <button
+                      type="button"
+                      className="btn p-0 border-0 me-1 fs-4 lh-1 position-relative z-2"
                       onClick={() => dispatch(addToCartAction(design))}
-                    />
+                      aria-label={`Add ${design.title} to cart`}
+                    >
+                      <i className="bi bi-plus-circle"></i>
+                    </button>
                   )}
+                  {/* stretched-link: Bootstrap estende l'area cliccabile del link a tutta
+                      la card (che e' position: relative), quindi la card intera apre il dettaglio */}
                   <Link
                     to={`/details/${design.id}`}
-                    type="button"
-                    className="btn btn-primary btn-sm me-4 rounded-pill"
+                    className="btn btn-primary btn-sm me-4 rounded-pill stretched-link"
                   >
                     See details
                   </Link>
