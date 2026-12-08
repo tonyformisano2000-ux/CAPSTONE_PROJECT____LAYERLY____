@@ -2,7 +2,7 @@ import { Container } from "react-bootstrap";
 
 const GITHUB_URL = "https://github.com/tonyformisano2000-ux";
 const LINKEDIN_URL = "https://www.linkedin.com/in/antonioformisano-fullstack-dev/";
-const FOOTER_COLOR = "#ff5700";
+const FOOTER_COLOR = "#e66f55";
 
 const FooterComponent = () => {
   return (
