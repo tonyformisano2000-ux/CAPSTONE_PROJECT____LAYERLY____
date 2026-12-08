@@ -92,7 +92,7 @@ const DesignerPage = () => {
       </div>
 
       <Container className="my-4">
-        <h2 className="h4 mb-3">Published designs</h2>
+        <h2 className="h3 fw-semibold mb-3">Published designs</h2>
 
         {designerDesigns.length === 0 ? (
           <p className="text-muted">No designs published yet.</p>
@@ -109,11 +109,13 @@ const DesignerPage = () => {
                       src={design.photoUrls[0]}
                       alt={design.title}
                       className="w-100 object-fit-cover"
-                      style={{ height: "100px" }}
+                      // cornice 4:3 (orizzontale): l'altezza segue la larghezza della card,
+                      // invece dei 100px fissi che su desktop diventavano una striscia
+                      style={{ aspectRatio: "4 / 3" }}
                     />
                     <div className="p-2">
                       {/* rating e icona commenti nascosti finche' i commenti non sono reali (Later) */}
-                      <p className="small fw-medium mb-0 text-truncate">
+                      <p className="fw-medium mb-0 text-truncate">
                         {design.title}
                       </p>
                     </div>
