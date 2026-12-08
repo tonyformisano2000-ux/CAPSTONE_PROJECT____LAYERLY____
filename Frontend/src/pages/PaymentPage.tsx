@@ -166,6 +166,13 @@ const PaymentPage = () => {
                   </Form.Control.Feedback>
                 </Form.Group>
               </Row>
+              {/* il pagamento e' simulato: chi prova il sito non deve usare una carta vera */}
+              <Alert variant="info" className="py-2 small">
+                <i className="bi bi-info-circle me-2"></i>
+                <strong>Demo checkout:</strong> no real payment is processed and no
+                card is charged. You can use the test card{" "}
+                <code>4242 4242 4242 4242</code> with any 3-digit CVC.
+              </Alert>
               <Row>
                 <Form.Group className="mb-3 col" controlId="formGridCardNumber">
                   <Form.Label>Card number</Form.Label>
