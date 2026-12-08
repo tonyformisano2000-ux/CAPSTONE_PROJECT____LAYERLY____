@@ -96,9 +96,6 @@ function NavbarComponent() {
               <Dropdown.Item onClick={() => navigate("/profile")}>
                 My Profile
               </Dropdown.Item>
-              <Dropdown.Item onClick={() => navigate("/library")}>
-                My Library
-              </Dropdown.Item>
               <Dropdown.Divider />
               <Dropdown.Item disabled>Business (coming soon!)</Dropdown.Item>
               <Dropdown.Item onClick={handleLogout}>Logout</Dropdown.Item>

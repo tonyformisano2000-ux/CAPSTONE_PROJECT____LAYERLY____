@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Homepage from "./pages/Homepage";
 import Detail from "./pages/Detail";
 import CartPage from "./pages/CartPage";
-import Library from "./pages/LibraryPage";
 import Login from "./pages/AuthPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import OrderConfirmation from "./pages/OrderConfirmationPage";
@@ -26,7 +25,7 @@ function App() {
             <Route path="/details/:id" element={<Detail />} />
             <Route path="/cart" element={<CartPage />} />
             {/* /catalog (ResearchPage) e' solo un segnaposto: torna con la pagina di ricerca in Later */}
-            <Route path="/library" element={<Library />} />
+            {/* /library (LibraryPage) usa dati finti: torna con acquisti reali e Saved in Later */}
             <Route path="/login" element={<Login />} />
             <Route path="/orderConfirmation" element={<OrderConfirmation />} />
             <Route path="/payment" element={<PaymentPage />} />
