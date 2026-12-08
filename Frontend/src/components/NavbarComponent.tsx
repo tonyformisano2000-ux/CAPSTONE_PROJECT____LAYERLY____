@@ -24,13 +24,32 @@ function NavbarComponent() {
   };
 
   return (
-    <Navbar expand="lg" className="bg-body-tertinary">
+    // il banner sta in public/: si usa con il percorso assoluto, Vite non lo elabora.
+    // "left center" tiene le strisce scure sotto il logo, che e' arancione.
+    // zIndex: senza, la hero (che viene dopo nel DOM) verrebbe disegnata sopra l'ombra
+    <Navbar
+      expand="lg"
+      style={{
+        backgroundImage: "url(/layerly-bg-banner.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "left center",
+        boxShadow: "0 4px 12px rgba(0, 0, 0, 0.35)",
+        zIndex: 10,
+      }}
+    >
       <Container fluid className="d-flex justify-content-between">
         <Navbar.Brand onClick={() => navigate("/")}>
           <img
             src={logoURL}
             alt="Layerly Logo"
-            style={{ height: "70px", marginLeft: "10px" }}
+            // drop-shadow segue la trasparenza del PNG: l'ombra contorna ogni lettera
+            // (box-shadow invece disegnerebbe un rettangolo). Due livelli: bordo netto + alone
+            style={{
+              height: "70px",
+              marginLeft: "10px",
+              filter:
+                "drop-shadow(0 0 1px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px rgba(0, 0, 0, 0.6))",
+            }}
           />
         </Navbar.Brand>
 
