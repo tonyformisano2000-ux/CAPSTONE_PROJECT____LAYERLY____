@@ -18,7 +18,9 @@ function App() {
       <div className="d-flex flex-column min-vh-100">
         <ServerWakeUpBanner />
         <NavbarComponent />
-        <main className="flex-grow-1">
+        {/* pb-5: spazio fisso sopra il footer. Un margine sul footer verrebbe
+            ignorato, perche' mt-auto prende tutto lo spazio libero */}
+        <main className="flex-grow-1 pb-5">
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/details/:id" element={<Detail />} />
