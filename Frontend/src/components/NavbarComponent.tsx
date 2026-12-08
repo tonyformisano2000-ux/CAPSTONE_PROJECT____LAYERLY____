@@ -1,6 +1,5 @@
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
-import Form from "react-bootstrap/Form";
 import Navbar from "react-bootstrap/Navbar";
 import Dropdown from "react-bootstrap/Dropdown";
 import { DropdownButton } from "react-bootstrap";
@@ -35,19 +34,7 @@ function NavbarComponent() {
           />
         </Navbar.Brand>
 
-        <Form
-          className="d-flex align-items-center flex-grow-1"
-          style={{ maxWidth: "40%" }}
-        >
-          <Form.Control
-            type="search"
-            placeholder="Search"
-            className="me-2"
-            aria-label="Search"
-          />
-          <Button variant="outline-success">Search</Button>
-        </Form>
-
+        {/* searchbar rimossa finche' non c'e' la ricerca vera (GET /designs?q=, in Later) */}
         <div className="d-flex align-items-center">
           <i
             className="bi bi-cart4 text-black fs-4 mx-3 mt-2 position-relative"
