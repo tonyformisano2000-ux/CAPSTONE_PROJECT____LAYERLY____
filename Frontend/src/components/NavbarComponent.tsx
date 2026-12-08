@@ -55,19 +55,27 @@ function NavbarComponent() {
 
         {/* searchbar rimossa finche' non c'e' la ricerca vera (GET /designs?q=, in Later) */}
         <div className="d-flex align-items-center">
-          <i
-            className="bi bi-cart4 text-black fs-4 mx-3 mt-2 position-relative"
+          {/* button invece di <i>: si raggiunge da tastiera e ha il cursore a mano.
+              lh-1 toglie lo spazio extra della riga attorno all'icona, cosi' resta
+              centrata sull'avatar / sul pulsante Login */}
+          <button
+            type="button"
+            className="btn p-0 border-0 mx-3 position-relative d-flex align-items-center"
             onClick={() => navigate("/cart")}
+            aria-label={`Cart, ${inTheCart.length} items`}
           >
+            <i className="bi bi-cart4 text-black fs-4 lh-1"></i>
             {inTheCart.length > 0 && (
-              <p
-                className="position-absolute rounded-circle ms-1 text-white bg-danger top-0 start-50 d-flex justify-content-center"
-                style={{ fontSize: "0.5rem", width: "15px", height: "15px" }}
+              // badge di Bootstrap: sta sull'angolo in alto a destra senza
+              // cambiare l'altezza del pulsante (prima era un <p> con margine)
+              <span
+                className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                style={{ fontSize: "0.6rem" }}
               >
                 {inTheCart.length}
-              </p>
+              </span>
             )}
-          </i>
+          </button>
 
           {isLoggedIn ? (
             <DropdownButton
