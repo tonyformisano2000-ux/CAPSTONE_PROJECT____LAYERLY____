@@ -1,7 +1,77 @@
-.multiline-truncate {
+/* titolo della card: al massimo 2 righe, poi "…" */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  position: relative;
-  max-height: 4.5em;
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* titolo della card: 16px su mobile, 20px (come h5) da md in su */
+.card-title-responsive {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .card-title-responsive {
+    font-size: 1.25rem;
+  }
+}
+
+/* descrizione della card: al massimo 3 righe */
+.card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* solo se il testo e' tagliato (classe messa da CatalogComponent): l'ultima riga
+   visibile sfuma. La sfumatura e' sul box, non sul testo, cosi' segue il punto di
+   taglio reale anche quando su mobile il box mostra meno di 3 righe.
+   1.5em = una riga (line-height di Bootstrap), perche' il box ha la classe small */
+.is-truncated.card-description-box {
+  mask-image: linear-gradient(to bottom, black calc(100% - 1.5em), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 1.5em), transparent 100%);
+}
+
+/* pulsante del prezzo: si usano le variabili di Bootstrap invece di uno style inline,
+   altrimenti lo sfondo inline vincerebbe anche sull'hover.
+   .btn.card-price-btn (due classi): questo file viene caricato PRIMA di bootstrap.css
+   (main.tsx importa App prima di Bootstrap), quindi con una sola classe vincerebbe
+   .btn { --bs-btn-bg: transparent } di Bootstrap */
+.btn.card-price-btn {
+  --bs-btn-bg: #e79359;
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: #e66f55;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: #e66f55;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: transparent;
+  font-weight: 700;
+  transition: background-color 0.25s ease-in-out;
+}
+
+/* freccina "c'e' altro": solo segnale visivo, il clic passa allo stretched-link.
+   Su mobile e' nascosta con d-none (in CatalogComponent) */
+.card-more-arrow {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in-out;
+}
+
+/* effetti hover solo dove l'hover esiste (mouse): sui touch screen non si attivano */
+@media (hover: hover) {
+  /* l'ultima riga visibile sparisce del tutto per far posto alla freccina */
+  .card:hover .is-truncated.card-description-box {
+    mask-image: linear-gradient(to bottom, black calc(100% - 2.5em), transparent calc(100% - 1.5em));
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 2.5em), transparent calc(100% - 1.5em));
+  }
+
+  .card:hover .card-more-arrow {
+    opacity: 1;
+  }
 }
