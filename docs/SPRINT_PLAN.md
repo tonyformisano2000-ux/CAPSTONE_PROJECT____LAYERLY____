@@ -189,15 +189,17 @@ Nota sull'email: `cazzo@cazzo.com` ha un **formato valido**. Nessuna validazione
 | V3 | Tema Sass: palette, font, angoli, ombre. Basta con il "tutto bianco" |
 | V4 | Nuovo design delle card: hover, `cursor: pointer` su tutto ciò che è cliccabile, rating in stelle **uguale** su card e dettaglio, rating visibile anche nelle card del profilo, togliere l'icona dell'occhio, icona che cambia quando il design è nel carrello |
 | V5 | Allineamenti: carrello e login nella navbar, "published on … by …" nel dettaglio, la X dentro l'avviso rosso, bottoni attaccati al footer ("Save changes", "Keep exploring"), iniziali maiuscole |
-| V6 | Bottone search della searchbar da ridisegnare |
+| V6 | → `Later` (8 dic): la searchbar è nascosta (B6), il ridisegno del bottone torna insieme alla ricerca |
 | V7 | Spinner tra una chiamata API e l'altra (in generale); anche il `loading` di `PersistGate` in `main.tsx` (oggi assente); upload di un design: spinner + messaggio nella pagina invece dell'`alert()` (era B10) |
 | V8 | Dettaglio con foto verticale: la selezione delle foto esce dal viewport |
 | V9 | Pagina designer: placeholder quando è vuota, descrizione a destra del nome, box che separa la sezione designs, sfumatura tra sfondo e box info |
-| V10 | Mobile: searchbar come icona accanto al carrello (o su una riga sotto); form di login più largo; margine sopra il titolo di Personal info; Order Summary in alto e a tutta larghezza, con prezzo, nome ed € allineati; carosello della home più basso; dettaglio con carosello in alto, info sotto, "published on" sotto "more about my design", miniatura cliccabile del designer |
+| V10 | Mobile: form di login più largo; margine sopra il titolo di Personal info; Order Summary in alto e a tutta larghezza, con prezzo, nome ed € allineati; carosello della home più basso; dettaglio con carosello in alto, info sotto, "published on" sotto "more about my design", miniatura cliccabile del designer |
 | V11 | Purchase History: titolo, miniatura e link al dettaglio per ogni acquisto, invece di "ORDER #n (PAID)" (`OrderResponseDTO` con i prodotti; attenzione alla `LazyInitializationException`) (era B5) |
+| V12 | Foto della hero copiate in `Frontend/public/` invece di caricarle da Wikimedia (`mockCarousel.ts`), che limita le richieste automatiche: hero più veloce e indipendente. Sono foto Wikimedia Commons con licenza Creative Commons: tenere **autore e licenza** di ognuna (per esempio nel footer o in una pagina crediti). Peso S |
 
 ### ⚪ Fuori dallo sprint: milestone `Later`, label `enhancement` → README "Miglioramenti previsti"
-- Ricerca funzionante (backend `GET /designs?q=`, searchbar di nuovo visibile) e pagina di ricerca dedicata con filtri (tag, designer, titolo/descrizione, posizione) (B6 completa)
+- Ricerca funzionante (backend `GET /designs?q=`, searchbar di nuovo visibile) e pagina di ricerca dedicata con filtri (tag, designer, titolo/descrizione, posizione) (B6 completa). Quando torna la searchbar: ridisegnare il bottone search (era V6) e, su mobile, mostrarla come icona accanto al carrello o su una riga sotto (era parte di V10)
+- Funzioni admin: gestire le slide della hero dal pannello admin invece che da `mockCarousel.ts` (oggi i contenuti della hero sono scritti nel codice)
 - Modifica del profilo: `PUT /users/me` con DTO in ingresso, Personal info di nuovo modificabile (B4 completa)
 - Library con dati veri e Saved / wishlist (richiede entity, migration ed endpoint) (B5 completa)
 - Personalizzazione del profilo designer (colori, font, sfondi, animazioni)
