@@ -1,7 +1,12 @@
 import Carousel from "react-bootstrap/Carousel";
 import heroSlides from "../../mockData/mockCarousel";
 
-const HERO_HEIGHT = "420px";
+// altezza proporzionale alla larghezza dello schermo (45vw), tra 320 e 560 px:
+// con un'altezza fissa le foto orizzontali venivano tagliate troppo sopra e sotto
+const HERO_HEIGHT = "clamp(320px, 45vw, 560px)";
+// punto della foto da tenere quando viene ritagliata: piu' in alto del centro,
+// perche' la parte tagliata che si notava era quella superiore
+const HERO_FOCUS = "center 30%";
 
 function HeroComponent() {
   return (
@@ -16,6 +21,7 @@ function HeroComponent() {
               <img
                 src={slide.imageUrl}
                 className="w-100 h-100 object-fit-cover"
+                style={{ objectPosition: HERO_FOCUS }}
                 alt={slide.title}
               />
               {/* velo scuro: rende il testo leggibile qualunque sia la foto sotto */}
