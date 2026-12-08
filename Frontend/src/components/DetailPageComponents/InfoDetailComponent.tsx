@@ -18,10 +18,8 @@ const InfoDetailComponent = ({ design }: DesignProp) => {
       <Row className="ms-4 mt-3 d-flex flex-column">
         <Row>
           <h1 className=""> {design.title} </h1>
-          <Col className="col-3">
-            <h6>rated {design.rating}/5 </h6>
-          </Col>
-          <Col className="col-8 d-flex justify-content-end align-middle">
+          {/* rating nascosto finche' non viene calcolato dai commenti reali (Later) */}
+          <Col className="d-flex align-middle">
             <span className="h6 text-nowrap">
               published on {published[1]}/{published[0]} by -
             </span>

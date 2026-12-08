@@ -112,16 +112,10 @@ const DesignerPage = () => {
                       style={{ height: "100px" }}
                     />
                     <div className="p-2">
-                      <p className="small fw-medium mb-1 text-truncate">
+                      {/* rating e icona commenti nascosti finche' i commenti non sono reali (Later) */}
+                      <p className="small fw-medium mb-0 text-truncate">
                         {design.title}
                       </p>
-                      <div className="d-flex justify-content-between align-items-center small text-muted">
-                        <span>
-                          <i className="bi bi-star-fill text-warning me-1"></i>
-                          {design.rating}
-                        </span>
-                        <i className="bi bi-chat"></i>
-                      </div>
                     </div>
                   </div>
                 </Link>
