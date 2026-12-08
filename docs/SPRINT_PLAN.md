@@ -10,7 +10,7 @@ Ordine scelto (7 dic): **dalle issue più facili e veloci alle più complesse**.
 
 | Giorno | Layerly |
 |---|---|
-| Lun 7 | B12: commit, PR, merge |
+| Lun 7 | ✅ B12: commit, PR #8, merge |
 | Mar 8 | **B14**: è già nel branch di B12, quindi arriva su `main` con il merge di #5 → aprire la issue, citare la PR e chiuderla · **aprire tutte le issue bloccanti** (B3, B4, B5, B6, B7, B8, B9) · se avanza tempo: **B9** |
 | Mer 9 | **B9** (se non fatta) · **B6** nascondere la searchbar · **B5** nascondere Library e il suo link |
 | Gio 10 | **B3** nascondere commenti e rating finti · **B8** card cliccabili |
@@ -334,18 +334,18 @@ Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare · ⚪ rin
 | Sessione 0 | ✅ | — | pulizia DB test (utente 13), tag v1.0-capstone, piano committato, issue #1 #2 (23 nov) |
 | B1 (#1) | ✅ | PR #3 | checkout da ospite → login → ritorno al pagamento; Alert sugli errori API |
 | B2 (#2) | ✅ | PR #3 | carrello svuotato al LOGOUT |
-| B3 | ⬜ | | ridotta: nascondere commenti e rating finti; versione completa in `Later` |
-| B4 | ⬜ | | ridotta: Personal info in sola lettura; PUT /users/me in `Later` |
-| B5 | ⬜ | | ridotta: nascondere Library; Purchase History → V11 |
-| B6 | ⬜ | | ridotta: nascondere la searchbar; ricerca in `Later` |
-| B7 | ⬜ | | validazione login/register |
-| B8 | ⬜ | | card cliccabili |
-| B9 | ⬜ | | footer, placeholder carta, testi in inglese |
+| B3 (#13) | ⬜ | | ridotta: nascondere commenti e rating finti; versione completa in `Later` |
+| B4 (#15) | ⬜ | | ridotta: Personal info in sola lettura; PUT /users/me in `Later` |
+| B5 (#12) | ⬜ | | ridotta: nascondere Library; Purchase History → V11 |
+| B6 (#11) | ⬜ | | ridotta: nascondere la searchbar; ricerca in `Later` |
+| B7 (#16) | ⬜ | | validazione login/register |
+| B8 (#14) | ⬜ | | card cliccabili |
+| B9 (#10) | ⬜ | | footer, placeholder carta, testi in inglese |
 | B10 | → V7 | | non bloccante: spinner dell'upload spostato nei visibili (V7) |
 | B11 (#4) | ⬜ | | ordine con carrello vuoto: guard su /payment + validazione backend (400). Sessione 2 |
-| B12 (#5) | 🔄 | fix/5-orders-me | GET /orders/me (dal più recente) + User entity come principal + refactor dei 3 service. Test superati il 7 dic (13 test API + upload, foto profilo, eliminazione, F5 su /payment); mancano PR e merge |
+| B12 (#5) | ✅ | PR #8 | GET /orders/me + User entity come principal + refactor dei 3 service (7 dic) |
 | B13 (#6) | ✅ | fix/6-public-user-dto · f5c3875 | PublicUserDTO senza email, solo designer; il frontend non filtra più |
-| B14 | 🔄 | fix/5-orders-me · 1401db4 | `<App />` dentro `<PersistGate>`. Arriva su `main` con la PR di #5; l'8 dic aprire la issue, citare la PR e chiuderla |
+| B14 (#9) | ✅ | PR #8 · 1401db4 | `<App />` dentro `<PersistGate>`; issue aperta e chiusa l'8 dic citando la PR #8 |
 | B15 | ⚪ | | URL inesistenti → 500 invece di 404 (handler per `NoResourceFoundException`). Secondario: rinviato a `Later`, issue da aprire |
 | Banner | ✅ | fix/6-public-user-dto · 259f7de | banner rosso chiudibile sul risveglio di Render (~50 s), ricompare a ogni apertura |
 | V1 | ⬜ | | Fill demo data |
