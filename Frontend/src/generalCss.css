@@ -55,6 +55,25 @@
   transition: background-color 0.25s ease-in-out;
 }
 
+/* miniature della pagina di dettaglio (desktop): piccole, cosi' la foto grande
+   ha piu' rilevanza. La selezionata si ingrandisce e prende un alone arancione,
+   entrambi con una transizione graduale */
+.detail-thumb {
+  width: 64px;
+  height: 64px;
+  background: none;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.detail-thumb.is-selected {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 2px #e66f55,
+    0 0 12px 2px rgba(230, 111, 85, 0.7);
+}
+
 /* freccina "c'e' altro": solo segnale visivo, il clic passa allo stretched-link.
    Su mobile e' nascosta con d-none (in CatalogComponent) */
 .card-more-arrow {
