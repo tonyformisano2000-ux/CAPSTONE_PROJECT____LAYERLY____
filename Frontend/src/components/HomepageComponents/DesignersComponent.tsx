@@ -5,9 +5,12 @@ import apiFetch from "../../api/apiClient";
 import type { PublicUser } from "../../types";
 import defaultAvatar from "../../assets/Sample_User_Icon.png";
 import "../../generalCss.css";
+import LoadingSpinner from "../LoadingSpinner";
 
 const DesignersComponent = () => {
-  const [designers, setDesigners] = useState<PublicUser[]>([]);
+  // null = ancora in caricamento (diverso da [] = nessun designer)
+  const [designers, setDesigners] = useState<PublicUser[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     // /users restituisce solo designer, gia' ordinati dal piu' recente:
@@ -16,14 +19,21 @@ const DesignersComponent = () => {
       .then((allDesigners: PublicUser[]) => {
         setDesigners(allDesigners.slice(0, 6));
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setLoadError(true);
+      });
   }, []);
 
   return (
     <Container className="my-3">
       <h2 className="h4 mb-3">Check out our newest designers!</h2>
 
-      {designers.length === 0 ? (
+      {loadError ? (
+        <p className="text-muted">Could not load the designers. Please try again later.</p>
+      ) : designers === null ? (
+        <LoadingSpinner label="Loading designers..." />
+      ) : designers.length === 0 ? (
         <p className="text-muted">No designers to show.</p>
       ) : (
         <Row className="g-3">
