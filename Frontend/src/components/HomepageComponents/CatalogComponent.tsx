@@ -1,9 +1,9 @@
 import { Card, Container, Row, Col } from "react-bootstrap";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import "../../generalCss.css";
 import type { RootState } from "../../types/index";
-import { addToCartAction, removeFromCartAction } from "../../redux/actions";
+import { addToCartAction } from "../../redux/actions";
 import { useDispatch } from "react-redux";
 import { useState, useEffect, useRef } from "react";
 import apiFetch from "../../api/apiClient";
@@ -15,6 +15,7 @@ const CARD_PHOTO_RATIO = "1 / 1";
 
 const CatalogComponent = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const inTheCart = useSelector((state: RootState) => state.cart.content);
   // null = ancora in caricamento (diverso da [] = nessun design)
   const [designs, setDesigns] = useState<Design[] | null>(null);
@@ -98,7 +99,15 @@ const CatalogComponent = () => {
                     {/* flex-shrink-0 su titolo e designer: se lo spazio non basta si
                         restringe solo la descrizione, mai loro */}
                     <Card.Title className="card-title-responsive line-clamp-2 fw-bold mb-1 flex-shrink-0">
-                      {design.title}
+                      {/* stretched-link sul titolo (c'e' sempre): Bootstrap estende l'area
+                          cliccabile a tutto Card.Body, quindi il testo della card apre il
+                          dettaglio. Prima era sul prezzo, che ora puo' diventare "Buy" */}
+                      <Link
+                        to={`/details/${design.id}`}
+                        className="stretched-link text-reset text-decoration-none"
+                      >
+                        {design.title}
+                      </Link>
                     </Card.Title>
 
                     {/* z-2: sta sopra lo stretched-link, quindi porta al designer e non al dettaglio */}
@@ -129,37 +138,41 @@ const CatalogComponent = () => {
                       )}
                     </div>
 
-                    {/* mt-auto: la riga ⊕ / prezzo resta sempre in fondo alla card, a destra */}
+                    {/* mt-auto: la riga in fondo alla card, a destra. z-2 su tutti i
+                        pulsanti: stanno sopra lo stretched-link del titolo.
+                        - non nel carrello: + (aggiunge) e prezzo (apre il dettaglio)
+                        - nel carrello: un solo "Buy" che porta dritto al pagamento con
+                          tutto il carrello. I controlli (login, carrello vuoto) sono gia'
+                          in PaymentPage, quindi il flusso resta quello del checkout normale */}
                     <div className="d-flex align-items-center justify-content-end gap-2 mt-auto">
-                      {/* button (non <i>) per la tastiera; z-2 per stare sopra lo stretched-link */}
                       {inTheCart.some((item) => item.designId === design.id) ? (
                         <button
                           type="button"
-                          className="btn p-0 border-0 fs-4 lh-1 position-relative z-2"
-                          onClick={() => dispatch(removeFromCartAction(design.id))}
-                          aria-label={`Remove ${design.title} from cart`}
+                          className="btn btn-sm rounded-pill me-1 px-3 card-price-btn position-relative z-2"
+                          onClick={() => navigate("/payment")}
+                          aria-label={`Buy ${design.title} and the rest of your cart`}
                         >
-                          <i className="bi bi-plus-circle-fill"></i>
+                          Buy
                         </button>
                       ) : (
-                        <button
-                          type="button"
-                          className="btn p-0 border-0 fs-4 lh-1 position-relative z-2"
-                          onClick={() => dispatch(addToCartAction(design))}
-                          aria-label={`Add ${design.title} to cart`}
-                        >
-                          <i className="bi bi-plus-circle"></i>
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            className="btn p-0 border-0 fs-4 lh-1 position-relative z-2"
+                            onClick={() => dispatch(addToCartAction(design))}
+                            aria-label={`Add ${design.title} to cart`}
+                          >
+                            <i className="bi bi-plus-circle"></i>
+                          </button>
+                          <Link
+                            to={`/details/${design.id}`}
+                            className="btn btn-sm rounded-pill me-1 card-price-btn position-relative z-2"
+                            aria-label={`See details of ${design.title}, ${design.price.toFixed(2)} €`}
+                          >
+                            {design.price.toFixed(2)} €
+                          </Link>
+                        </>
                       )}
-                      {/* stretched-link: Bootstrap estende l'area cliccabile del link a tutta
-                          la card (che e' position: relative), quindi la card intera apre il dettaglio */}
-                      <Link
-                        to={`/details/${design.id}`}
-                        className="btn btn-sm rounded-pill stretched-link me-1 card-price-btn"
-                        aria-label={`See details of ${design.title}, ${design.price.toFixed(2)} €`}
-                      >
-                        {design.price.toFixed(2)} €
-                      </Link>
                     </div>
                   </Card.Body>
                 </Col>
