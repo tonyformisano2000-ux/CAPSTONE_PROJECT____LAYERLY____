@@ -3,7 +3,7 @@
 E-commerce platform for 3D-printable designs: designers publish and sell their models, customers browse, buy and download them.
 
 **Live demo:** https://layerly-capston-project-tonyf.netlify.app
-> Backend on Render and database on Neon (free plans): the first load can take about 50 seconds while the server wakes up.
+> Backend on Render and database on Neon (free plans): the first load can take up to 2 minutes while the server wakes up.
 
 ### Demo accounts
 | Role | Email | Password |
@@ -22,11 +22,11 @@ The checkout is a demo: no real payment is made. Use the test card shown on the 
 - Validation on both frontend and backend, with error messages under the right field
 
 ## Tech stack
-**Frontend:** React, TypeScript, Redux Toolkit (with redux-persist), React Router, React-Bootstrap, Sass, react-hook-form + zod
-**Backend:** Java 25, Spring Boot 4, Spring Security + JWT, Spring Data JPA (Hibernate), Flyway, Bean Validation
-**Database:** PostgreSQL (Neon)
-**Media:** Cloudinary
-**Deploy:** Netlify (frontend), Render with Docker (backend)
+- **Frontend:** React, TypeScript, Redux Toolkit (with redux-persist), React Router, React-Bootstrap, Sass, react-hook-form + zod
+- **Backend:** Java 25, Spring Boot 4, Spring Security + JWT, Spring Data JPA (Hibernate), Flyway, Bean Validation
+- **Database:** PostgreSQL (Neon)
+- **Media:** Cloudinary
+- **Deploy:** Netlify (frontend), Render with Docker (backend)
 
 ## What I improved after the capstone
 The capstone was delivered to EPICODE as [v1.0-capstone](https://github.com/tonyformisano2000-ux/CAPSTONE_PROJECT____LAYERLY____/tree/v1.0-capstone). After feedback from a colleague, I tested the whole site on desktop and mobile, opened one GitHub issue per problem, classified them (blocking, visible, later) and fixed the blocking ones through branches, pull requests and conventional commits. This phase was developed with AI assistance.
@@ -46,7 +46,7 @@ The capstone was delivered to EPICODE as [v1.0-capstone](https://github.com/tony
 
 **Unfinished features hidden instead of shown broken:** search bar (#11), Library page (#12), placeholder ratings (#13), profile editing (#15).
 
-The full list and the working method are in [`docs/SPRINT_PLAN.md`](docs/SPRINT_PLAN.md).
+The full list and the working method are in [`docs/SPRINT_PLAN.md`](docs/SPRINT_PLAN.md) (in Italian).
 
 ## Planned improvements
 - Comments and real ratings on designs
