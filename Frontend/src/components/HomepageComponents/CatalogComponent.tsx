@@ -38,8 +38,9 @@ const CatalogComponent = () => {
     );
   }
 
+  // mt-4 mt-md-5: sotto la hero lo stesso spazio che c'e' sopra il footer
   return (
-    <Container className="my-3">
+    <Container className="mt-4 mt-md-5 mb-3">
       <Row>
         {designs.slice(0, 6).map((design) => (
           <DesignCard key={design.id} design={design} />

@@ -26,7 +26,8 @@ const DesignersComponent = () => {
   }, []);
 
   return (
-    <Container className="my-3">
+    // mb-0: lo spazio sopra il footer lo da' gia' il pb di <main> (App.tsx)
+    <Container className="mt-3 mb-0">
       <h2 className="h4 mb-3">Check out our newest designers!</h2>
 
       {loadError ? (
