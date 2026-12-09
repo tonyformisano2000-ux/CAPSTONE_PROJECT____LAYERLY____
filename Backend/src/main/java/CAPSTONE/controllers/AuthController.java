@@ -24,7 +24,9 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody LoginRequest request) {
+    // @Valid: senza, le regole di LoginRequest venivano ignorate e i campi vuoti
+    // finivano in un 401 generico invece di un 400 con il messaggio del campo
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
 }
