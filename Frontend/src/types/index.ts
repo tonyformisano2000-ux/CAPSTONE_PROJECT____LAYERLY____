@@ -110,6 +110,7 @@ export interface AuthState {
     email: string;
     role: UserRole;
     profilePhotoUrl?: string;
+    location?: string; // arriva dal backend (UserResponseDTO), mostrata in Personal info
   } | null;
 }
 

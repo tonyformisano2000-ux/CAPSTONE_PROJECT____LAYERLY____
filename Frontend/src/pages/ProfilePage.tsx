@@ -14,13 +14,6 @@ type ProfileSection = "info" | "publish" | "history";
 
 const MAX_PHOTOS = 8;
 
-const infoSchema = z.object({
-  firstName: z.string().trim().min(2, "At least 2 characters required"),
-  lastName: z.string().trim().min(2, "At least 2 characters required"),
-  location: z.string().trim().optional(),
-});
-type InfoFormData = z.infer<typeof infoSchema>;
-
 const publishSchema = z.object({
   title: z.string().trim().min(2, "Title is required"),
   description: z.string().trim().optional(),
@@ -76,19 +69,6 @@ const ProfilePage = () => {
   };
 
   const {
-    register: registerInfo,
-    handleSubmit: handleSubmitInfo,
-    formState: { errors: infoErrors },
-  } = useForm<InfoFormData>({
-    resolver: zodResolver(infoSchema),
-    defaultValues: {
-      firstName: currentUser?.firstName ?? "",
-      lastName: currentUser?.lastName ?? "",
-      location: "",
-    },
-  });
-
-  const {
     register: registerPublish,
     handleSubmit: handleSubmitPublish,
     reset: resetPublish,
@@ -141,10 +121,6 @@ const ProfilePage = () => {
     } finally {
       setDeletingId(null);
     }
-  };
-
-  const onSaveInfo = (data: InfoFormData) => {
-    console.log(data); // TODO: endpoint di aggiornamento profilo non ancora implementato lato backend
   };
 
   const onPublishDesign = async (data: PublishFormData) => {
@@ -337,35 +313,28 @@ const ProfilePage = () => {
                     : "Customer accounts can buy and download designs, but cannot publish them."}
                 </p>
               </div>
-              <Form
-                onSubmit={handleSubmitInfo(onSaveInfo)}
-                style={{ maxWidth: "400px" }}
-              >
-                <Form.Group className="mb-3" controlId="firstName">
-                  <Form.Label>First name</Form.Label>
-                  <Form.Control
-                    {...registerInfo("firstName")}
-                    isInvalid={!!infoErrors.firstName}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="lastName">
-                  <Form.Label>Last name</Form.Label>
-                  <Form.Control
-                    {...registerInfo("lastName")}
-                    isInvalid={!!infoErrors.lastName}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="location">
-                  <Form.Label>Location</Form.Label>
-                  <Form.Control
-                    {...registerInfo("location")}
-                    isInvalid={!!infoErrors.location}
-                  />
-                </Form.Group>
-                <Button type="submit" variant="primary">
-                  Save changes
-                </Button>
-              </Form>
+              {/* sola lettura: il backend non ha ancora PUT /users/me, quindi un form
+                  modificabile perderebbe le modifiche al logout (versione completa in Later) */}
+              <div className="mb-4 p-3 border rounded" style={{ maxWidth: "400px" }}>
+                <dl className="row mb-0">
+                  <dt className="col-4 fw-medium">First name</dt>
+                  <dd className="col-8 mb-2">{currentUser.firstName}</dd>
+                  <dt className="col-4 fw-medium">Last name</dt>
+                  <dd className="col-8 mb-2">{currentUser.lastName}</dd>
+                  <dt className="col-4 fw-medium">Email</dt>
+                  <dd className="col-8 mb-2 text-break">{currentUser.email}</dd>
+                  <dt className="col-4 fw-medium">Location</dt>
+                  <dd className="col-8 mb-0">
+                    {currentUser.location || (
+                      <span className="text-muted">Not set</span>
+                    )}
+                  </dd>
+                </dl>
+                <p className="text-muted small mb-0 mt-3">
+                  <i className="bi bi-info-circle me-1"></i>
+                  Editing personal info is coming soon.
+                </p>
+              </div>
             </>
           )}
 
