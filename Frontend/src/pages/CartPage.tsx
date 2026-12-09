@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router";
 import type { RootState } from "../types/index";
 import { removeFromCartAction } from "../redux/actions";
+import "../generalCss.css";
 
 const CartPage = () => {
   const content = useSelector((state: RootState) => state.cart.content);
@@ -78,9 +79,14 @@ const CartPage = () => {
       <Row className="mt-4">
         <Col className="text-end">
           <p className="fs-5 fw-bold">Total: {total.toFixed(2)} €</p>
-          <Button variant="primary" onClick={handleCheckout}>
-            Pay & Download
-          </Button>
+          {/* stesso stile dei pulsanti Buy/prezzo del resto del sito (card-price-btn) */}
+          <button
+            type="button"
+            className="btn rounded-pill px-4 card-price-btn"
+            onClick={handleCheckout}
+          >
+            Buy
+          </button>
         </Col>
       </Row>
     </Container>
