@@ -80,14 +80,15 @@ const PaymentPage = () => {
       const designIds = cart.map((item) => item.designId);
       const orderedItems = [...cart];
 
-      await apiFetch("/orders", {
+      // la risposta e' l'ordine salvato: il suo id va mostrato nella conferma
+      const order = await apiFetch("/orders", {
         method: "POST",
         body: JSON.stringify({ designIds }),
       });
 
       setOrderPlaced(true);
       dispatch(emptyCartAction());
-      navigate("/orderConfirmation", { state: { items: orderedItems } });
+      navigate("/orderConfirmation", { state: { items: orderedItems, orderId: order.id } });
     } catch (err) {
       console.error(err);
       // 400 di validazione: il backend spiega il problema nel campo designIds
