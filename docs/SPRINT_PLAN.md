@@ -1,6 +1,8 @@
 # Layerly — Sprint di miglioramento
 
 Obiettivo: rendere Layerly presentabile ai recruiter (il link è già nei CV e nelle cover letter).
+> ✅ **Fase 1 completata il 9 dicembre 2026:** tutti i bloccanti (B1–B14) chiusi, sei giorni prima della data limite. Da qui in avanti vale la fase 2: le voci aperte sono i visibili (V1–V12) e la lista `Later`.
+
 **Piano aggiornato (7 dic 2026):**
 1. **8–15 dicembre, periodo intensivo:** solo Layerly + candidature (20' di esercizi lun e mer). Bloccanti ridotti al minimo: quello che non funziona e si può costruire più tardi si **nasconde**. Data di fine fissa: quello che non è chiuso il 17 dicembre passa alla fase 2.
 2. **Dal 21 dicembre, nuovo schema:** lun–mer esercizi + portfolio fotografico scritto a mano; gio una issue di Layerly (visibili e `Later`, terminale); ven–sab quiz + candidature.
@@ -337,14 +339,14 @@ Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare · ⚪ rin
 | B1 (#1) | ✅ | PR #3 | checkout da ospite → login → ritorno al pagamento; Alert sugli errori API |
 | B2 (#2) | ✅ | PR #3 | carrello svuotato al LOGOUT |
 | B3 (#13) | ✅ | fix/13-hide-ratings · 4155577 | rating finti nascosti finché non esistono commenti reali (8 dic) |
-| B4 (#15) | ⬜ | | ridotta: Personal info in sola lettura; PUT /users/me in `Later` |
+| B4 (#15) | ✅ | fix/15-readonly-personal-info · 37c305b | Personal info in sola lettura; la risposta di login/register include location e campi designer (9 dic) |
 | B5 (#12) | ✅ | fix/12-hide-library · 3b73fa4 | pagina Library e link nascosti (8 dic) |
 | B6 (#11) | ✅ | fix/11-hide-searchbar · ce1d467 | searchbar nascosta; V6 e parte di V10 in `Later` (8 dic) |
-| B7 (#16) | ⬜ | | validazione login/register |
+| B7 (#16) | ✅ | fix/16-auth-validation · c08a918 | validazione backend di nomi e login, errori per campo dall'API, messaggi sotto il campo giusto (9 dic) |
 | B8 (#14) | ✅ | fix/13-hide-ratings · fabe637 | card della homepage cliccabili + card più compatte con bottone prezzo (8 dic) |
 | B9 (#10) | ✅ | fix/10-placeholder-texts · 6ed9b5a | footer definitivo, placeholder carta, messaggi "exactly 16/3 digits", avviso checkout demo, hero in inglese, rimossa la rotta Catalog segnaposto (8 dic) |
 | B10 | → V7 | | non bloccante: spinner dell'upload spostato nei visibili (V7) |
-| B11 (#4) | ⬜ | | ordine con carrello vuoto: guard su /payment + validazione backend (400). Sessione 2 |
+| B11 (#4) | ✅ | fix/4-empty-cart-order · f43332c | ordini con lista vuota o assente rifiutati (400); /payment con carrello vuoto → /cart (9 dic) |
 | B12 (#5) | ✅ | PR #8 | GET /orders/me + User entity come principal + refactor dei 3 service (7 dic) |
 | B13 (#6) | ✅ | fix/6-public-user-dto · f5c3875 | PublicUserDTO senza email, solo designer; il frontend non filtra più |
 | B14 (#9) | ✅ | PR #8 · 1401db4 | `<App />` dentro `<PersistGate>`; issue aperta e chiusa l'8 dic citando la PR #8 |
