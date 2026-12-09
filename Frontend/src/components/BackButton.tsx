@@ -29,7 +29,8 @@ const BackButton = () => {
   return (
     <button
       type="button"
-      className="back-btn btn p-0 border-0 position-absolute"
+      // d-none d-md-block: niente freccia su mobile (c'e' poco spazio e il browser ha gia' il suo "indietro")
+      className="back-btn btn p-0 border-0 position-absolute d-none d-md-block"
       onClick={handleBack}
       aria-label="Go back"
       title="Go back"
