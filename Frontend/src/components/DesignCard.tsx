@@ -11,10 +11,14 @@ const CARD_PHOTO_RATIO = "1 / 1";
 
 interface DesignCardProps {
   design: Design;
+  // pagina del designer: sotto il titolo la data di pubblicazione invece del nome,
+  // che li' sarebbe sempre lo stesso
+  showPublishDate?: boolean;
 }
 
-// card di un design, usata nella homepage
-const DesignCard = ({ design }: DesignCardProps) => {
+// card di un design, usata nella homepage e nella pagina del designer
+const DesignCard = ({ design, showPublishDate = false }: DesignCardProps) => {
+  const [year, month] = design.publishedAt.split("-");
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const inTheCart = useSelector((state: RootState) => state.cart.content);
@@ -72,13 +76,19 @@ const DesignCard = ({ design }: DesignCardProps) => {
               </Link>
             </Card.Title>
 
-            {/* z-2: sta sopra lo stretched-link, quindi porta al designer e non al dettaglio */}
-            <Link
-              to={`/designer/${design.designerId}`}
-              className="small text-decoration-none position-relative z-2 align-self-start text-truncate mw-100 flex-shrink-0"
-            >
-              {design.designerName}
-            </Link>
+            {showPublishDate ? (
+              <span className="small text-muted flex-shrink-0">
+                Published on {month}/{year}
+              </span>
+            ) : (
+              // z-2: sta sopra lo stretched-link, quindi porta al designer e non al dettaglio
+              <Link
+                to={`/designer/${design.designerId}`}
+                className="small text-decoration-none position-relative z-2 align-self-start text-truncate mw-100 flex-shrink-0"
+              >
+                {design.designerName}
+              </Link>
+            )}
 
             {/* massimo 3 righe, e meno se manca spazio (il box si restringe, minHeight 0).
                 Se il testo e' tagliato (is-truncated) l'ultima riga visibile sfuma e,
