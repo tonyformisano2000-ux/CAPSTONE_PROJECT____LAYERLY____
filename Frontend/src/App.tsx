@@ -18,10 +18,10 @@ function App() {
       <div className="d-flex flex-column min-vh-100">
         <ServerWakeUpBanner />
         <NavbarComponent />
-        {/* pb-5: spazio fisso sopra il footer. Un margine sul footer verrebbe
-            ignorato, perche' mt-auto prende tutto lo spazio libero.
+        {/* pb-4 pb-md-5: spazio fisso sopra il footer, uguale al suo padding (py-4 py-md-5).
+            Un margine sul footer verrebbe ignorato, perche' mt-auto prende tutto lo spazio libero.
             position-relative: riferimento per la freccia "indietro" (position: absolute) */}
-        <main className="flex-grow-1 pb-5 position-relative">
+        <main className="flex-grow-1 pb-4 pb-md-5 position-relative">
           <BackButton />
           <Routes>
             <Route path="/" element={<Homepage />} />
