@@ -72,7 +72,11 @@ const LoginMode = ({ modeSetter }: LoginProps) => {
   return (
     <Col className="col-5 d-flex flex-column align-items-center bg-light rounded-3 border border-light py-5 ">
       <img src={Layerly_logo} style={{height:"50px"}}/>
-      <h1>Welcome back</h1>
+      {/* arrivando da "Buy" (carrello o homepage) PaymentPage/CartPage passano
+          from: "/payment": il titolo spiega perche' serve il login */}
+      <h1 className="text-center">
+        {from === "/payment" ? "Log in to complete purchase!" : "Welcome back"}
+      </h1>
       <p className=" text-dark">Log in to your Layerly account</p>
       <Form onSubmit={handleSubmit(onSubmit)} className="w-75">
         {loginError && (
