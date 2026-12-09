@@ -4,18 +4,44 @@ import { store } from "../redux/store";
 // Lo slash finale viene tolto perche' gli endpoint iniziano gia' con "/".
 const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3220").replace(/\/+$/, "");
 
+// Errore di una risposta non ok. status permette ai form di distinguere i casi
+// (es. 409 = email gia' usata); fieldErrors contiene gli errori di validazione
+// per campo che il backend manda con il 400 ({ "email": "Email must be valid" })
+export class ApiError extends Error {
+  status: number;
+  fieldErrors?: Record<string, string>;
+
+  constructor(message: string, status: number, fieldErrors?: Record<string, string>) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.fieldErrors = fieldErrors;
+  }
+}
+
 // Il backend risponde 403 anche quando il token e' scaduto o assente,
 // quindi il messaggio deve coprire entrambi i casi.
 async function buildError(response: Response) {
   const errorBody = await response.json().catch(() => null);
-  if (errorBody?.message) return new Error(errorBody.message);
+  if (errorBody?.message) return new ApiError(errorBody.message, response.status);
 
-  if (response.status === 401 || response.status === 403) {
-    return new Error(
-      "Not authorized: log in again, or your account lacks permission for this action",
+  // 400 di validazione (MethodArgumentNotValidException): un oggetto campo -> messaggio,
+  // senza "message". Prima finiva nel generico "Request failed with status 400"
+  if (response.status === 400 && errorBody && typeof errorBody === "object") {
+    return new ApiError(
+      "Please check the highlighted fields",
+      response.status,
+      errorBody as Record<string, string>,
     );
   }
-  return new Error(`Request failed with status ${response.status}`);
+
+  if (response.status === 401 || response.status === 403) {
+    return new ApiError(
+      "Not authorized: log in again, or your account lacks permission for this action",
+      response.status,
+    );
+  }
+  return new ApiError(`Request failed with status ${response.status}`, response.status);
 }
 
 // fetch lancia un TypeError ("Failed to fetch") quando il server non risponde
