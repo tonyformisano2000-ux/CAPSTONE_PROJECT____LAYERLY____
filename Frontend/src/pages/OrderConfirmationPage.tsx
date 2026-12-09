@@ -10,7 +10,8 @@ const OrderConfirmationPage = () => {
   const [designs, setDesigns] = useState<Design[]>([]);
 
   const total = items.reduce((sum, item) => sum + item.priceSnapshot, 0);
-  const orderId = 123456; // placeholder, real id will come from backend
+  // id vero dell'ordine, passato da PaymentPage (prima era un 123456 fisso)
+  const orderId = location.state?.orderId as number | undefined;
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -30,7 +31,8 @@ const OrderConfirmationPage = () => {
 
       <h1 className="mt-3">Order confirmed</h1>
       <p className="text-muted">
-        Thanks for your purchase! Your order #{orderId} has been received.
+        Thanks for your purchase!{" "}
+        {orderId ? `Your order #${orderId} has been received.` : "Your order has been received."}
       </p>
 
       <div className="border rounded p-3 my-4 text-start">
