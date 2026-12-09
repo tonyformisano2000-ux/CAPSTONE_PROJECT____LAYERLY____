@@ -11,6 +11,7 @@ import NavbarComponent from "./components/NavbarComponent";
 import FooterComponent from "./components/FooterComponent";
 import DesignerPage from "./pages/DesignerPage";
 import ServerWakeUpBanner from "./components/ServerWakeUpBanner";
+import BackButton from "./components/BackButton";
 function App() {
   return (
     <BrowserRouter>
@@ -18,8 +19,10 @@ function App() {
         <ServerWakeUpBanner />
         <NavbarComponent />
         {/* pb-5: spazio fisso sopra il footer. Un margine sul footer verrebbe
-            ignorato, perche' mt-auto prende tutto lo spazio libero */}
-        <main className="flex-grow-1 pb-5">
+            ignorato, perche' mt-auto prende tutto lo spazio libero.
+            position-relative: riferimento per la freccia "indietro" (position: absolute) */}
+        <main className="flex-grow-1 pb-5 position-relative">
+          <BackButton />
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/details/:id" element={<Detail />} />
