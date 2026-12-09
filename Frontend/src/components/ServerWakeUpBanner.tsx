@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Alert } from "react-bootstrap";
+import "../generalCss.css";
 
 // Il backend gira sul piano gratuito di Render: dopo ~15 minuti senza richieste
 // si spegne e la prima chiamata puo' impiegare fino a ~2 minuti. Senza avviso sembra un sito rotto.
@@ -14,7 +15,7 @@ const ServerWakeUpBanner = () => {
       variant="danger"
       dismissible
       onClose={() => setShow(false)}
-      className="mb-0 rounded-0 text-center small py-2"
+      className="server-banner mb-0 rounded-0 text-center small py-2"
     >
       <i className="bi bi-hourglass-split me-2"></i>
       <strong>Heads up:</strong> the backend runs on a free hosting plan and

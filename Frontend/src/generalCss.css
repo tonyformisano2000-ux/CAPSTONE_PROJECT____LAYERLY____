@@ -134,3 +134,12 @@
     opacity: 1;
   }
 }
+
+/* banner del server (ServerWakeUpBanner): la X di Bootstrap ha il padding degli avvisi
+   normali (1.25rem) e con py-2 non era centrata sul testo. Tre classi: questo file
+   viene caricato prima di bootstrap.css, con due vincerebbe .alert-dismissible .btn-close */
+.alert-dismissible.server-banner .btn-close {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem 1rem;
+}
