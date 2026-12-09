@@ -8,7 +8,13 @@ const FooterComponent = () => {
   return (
     <footer
       className="text-white fw-bold py-4 py-md-5 m-0 mt-auto"
-      style={{ backgroundColor: FOOTER_COLOR }}
+      // stessa ombra della navbar, ma verso l'alto: stacca il footer dal contenuto
+      style={{
+        backgroundColor: FOOTER_COLOR,
+        boxShadow: "0 -4px 12px rgba(0, 0, 0, 0.35)",
+        position: "relative",
+        zIndex: 10,
+      }}
     >
       <Container className="text-center small">
         {/* su mobile ogni blocco va su una riga sua (d-block), da md in su

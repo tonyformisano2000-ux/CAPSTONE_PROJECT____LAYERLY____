@@ -35,7 +35,9 @@ const Detail = () => {
     return <LoadingSpinner label="Loading design..." />;
   }
   return (
-    <Container className="my-4">
+    // mt-5 sopra, e sotto bastano i 3rem di pb-5 del <main> (App.tsx): con my-4 il
+    // contenuto risultava spostato in alto (1.5rem sopra contro 4.5rem sotto)
+    <Container className="mt-5">
       <Row>
         <Col md="6">
           <PhotoComponent design={design} />
