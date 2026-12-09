@@ -3,18 +3,11 @@ import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCartAction, removeFromCartAction } from "../../redux/actions";
 import "../../generalCss.css";
+import { designTitleSizeClass } from "../../constants";
 
 interface DesignProp {
   design: Design;
 }
-
-// dimensione del titolo in base alla lunghezza: un titolo lungo (max 60 caratteri,
-// vedi DESIGN_TITLE_MAX_LENGTH in constants.ts) non deve mai occupare piu' di 2-3 righe
-const titleSizeClass = (title: string) => {
-  if (title.length <= 20) return "display-6";
-  if (title.length <= 40) return "h2";
-  return "h3";
-};
 
 const InfoDetailComponent = ({ design }: DesignProp) => {
   const published = design.publishedAt.split("-");
@@ -30,8 +23,9 @@ const InfoDetailComponent = ({ design }: DesignProp) => {
   };
 
   return (
-    <div className="ps-md-4 mt-4 mt-md-0">
-      <h1 className={`${titleSizeClass(design.title)} fw-bold mb-1 text-break`}>
+    // fino a lg (tablet) le colonne sono impilate: niente rientro, spazio sopra le foto
+    <div className="ps-lg-4 mt-4 mt-lg-0">
+      <h1 className={`${designTitleSizeClass(design.title)} fw-bold mb-1 text-break`}>
         {design.title}
       </h1>
       {/* rating nascosto finche' non viene calcolato dai commenti reali (Later).
@@ -46,7 +40,7 @@ const InfoDetailComponent = ({ design }: DesignProp) => {
 
       {design.subtitle && <h2 className="h5 mb-2">{design.subtitle}</h2>}
       {design.description && (
-        <p className="detail-description text-secondary">
+        <p className="detail-description">
           <span className="text-dark fw-bold">“</span>
           {design.description}
           <span className="text-dark fw-bold">”</span>
