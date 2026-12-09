@@ -143,3 +143,17 @@
   transform: translateY(-50%);
   padding: 0.5rem 1rem;
 }
+
+/* form di login e registrazione: a tutta larghezza della card su mobile e tablet,
+   75% da lg in su (com'era prima su desktop) */
+.auth-form {
+  width: 100%;
+  padding: 0 1rem;
+}
+
+@media (min-width: 992px) {
+  .auth-form {
+    width: 75%;
+    padding: 0;
+  }
+}

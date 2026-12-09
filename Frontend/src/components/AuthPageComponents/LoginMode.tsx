@@ -8,6 +8,7 @@ import { useLocation, useNavigate } from "react-router";
 import apiFetch, { ApiError } from "../../api/apiClient";
 import { loginSuccessAction } from "../../redux/actions/authActions";
 import Layerly_logo from "../../assets/LAYERLY_logo.png";
+import "../../generalCss.css";
 interface LoginProps {
   modeSetter: () => void;
 }
@@ -70,7 +71,7 @@ const LoginMode = ({ modeSetter }: LoginProps) => {
   };
 
   return (
-    <Col className="col-5 d-flex flex-column align-items-center bg-light rounded-3 border border-light py-5 ">
+    <Col xs={11} md={8} lg={5} className="d-flex flex-column align-items-center bg-light rounded-3 border border-light py-5 ">
       <img src={Layerly_logo} style={{height:"50px"}}/>
       {/* arrivando da "Buy" (carrello o homepage) PaymentPage/CartPage passano
           from: "/payment": il titolo spiega perche' serve il login */}
@@ -78,7 +79,7 @@ const LoginMode = ({ modeSetter }: LoginProps) => {
         {from === "/payment" ? "Log in to complete purchase!" : "Welcome back"}
       </h1>
       <p className=" text-dark">Log in to your Layerly account</p>
-      <Form onSubmit={handleSubmit(onSubmit)} className="w-75">
+      <Form onSubmit={handleSubmit(onSubmit)} className="auth-form">
         {loginError && (
           <Alert
             variant="danger"
