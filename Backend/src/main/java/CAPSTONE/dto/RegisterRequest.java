@@ -2,13 +2,20 @@ package CAPSTONE.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
+    // solo lettere (anche accentate, \p{L}), con spazi, apostrofi e trattini interni:
+    // "D'Angelo", "Anna-Maria", "De Luca". La stessa regola e' in RegisterMode.tsx
+    private static final String NAME_PATTERN = "^\\p{L}+(?:[ '\\-]\\p{L}+)*$";
+
     @NotBlank(message = "First name is required")
+    @Pattern(regexp = NAME_PATTERN, message = "First name can contain only letters")
     private String firstName;
 
     @NotBlank(message = "Last name is required")
+    @Pattern(regexp = NAME_PATTERN, message = "Last name can contain only letters")
     private String lastName;
 
     @NotBlank(message = "Email is required")

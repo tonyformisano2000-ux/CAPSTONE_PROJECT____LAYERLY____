@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDispatch } from "react-redux";
 import { useLocation, useNavigate } from "react-router";
-import apiFetch from "../../api/apiClient";
+import apiFetch, { ApiError } from "../../api/apiClient";
 import { loginSuccessAction } from "../../redux/actions/authActions";
 import Layerly_logo from "../../assets/LAYERLY_logo.png";
 interface LoginProps {
@@ -18,9 +18,9 @@ const loginZod = z.object({
   email: z
     .string()
     .trim()
-    .min(1, "empty field")
-    .pipe(z.email("invalid email")),
-  pw: z.string("invalid charts detected").trim().nonempty("empty field"),
+    .min(1, "Email is required")
+    .pipe(z.email("Email must be valid")),
+  pw: z.string().trim().nonempty("Password is required"),
 });
 
 type loginFormData = z.infer<typeof loginZod>;
@@ -31,6 +31,7 @@ const LoginMode = ({ modeSetter }: LoginProps) => {
     handleSubmit,
     resetField,
     setFocus,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<loginFormData>({ resolver: zodResolver(loginZod) });
   const dispatch = useDispatch();
@@ -51,6 +52,14 @@ const LoginMode = ({ modeSetter }: LoginProps) => {
       navigate(from, { replace: true });
     } catch (err) {
       console.error(err);
+      // 400 di validazione dal backend: il messaggio va sotto il campo giusto
+      // (la password nel form si chiama "pw")
+      if (err instanceof ApiError && err.fieldErrors) {
+        if (err.fieldErrors.email) setError("email", { message: err.fieldErrors.email });
+        if (err.fieldErrors.password) setError("pw", { message: err.fieldErrors.password });
+        return;
+      }
+      // 401 credenziali sbagliate, server spento...: avviso sopra il form
       setLoginError(
         err instanceof Error ? err.message : "Could not complete the login",
       );

@@ -11,7 +11,7 @@ Ordine scelto (7 dic): **dalle issue più facili e veloci alle più complesse**.
 | Giorno | Layerly |
 |---|---|
 | Lun 7 | ✅ B12: commit, PR #8, merge |
-| Mar 8 | **B14**: è già nel branch di B12, quindi arriva su `main` con il merge di #5 → aprire la issue, citare la PR e chiuderla · **aprire tutte le issue bloccanti** (B3, B4, B5, B6, B7, B8, B9) · se avanza tempo: **B9** |
+| Mar 8 | ✅ fatto in anticipo: B14, tutte le issue aperte, **B9, B6, B5, B3, B8** · era previsto: **B14**: è già nel branch di B12, quindi arriva su `main` con il merge di #5 → aprire la issue, citare la PR e chiuderla · **aprire tutte le issue bloccanti** (B3, B4, B5, B6, B7, B8, B9) · se avanza tempo: **B9** |
 | Mer 9 | **B9** (se non fatta) · **B6** nascondere la searchbar · **B5** nascondere Library e il suo link |
 | Gio 10 | **B3** nascondere commenti e rating finti · **B8** card cliccabili |
 | Lun 14 | **B4** Personal info in sola lettura · **B7** validazione di login e registrazione |
@@ -336,13 +336,13 @@ Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare · ⚪ rin
 | Sessione 0 | ✅ | — | pulizia DB test (utente 13), tag v1.0-capstone, piano committato, issue #1 #2 (23 nov) |
 | B1 (#1) | ✅ | PR #3 | checkout da ospite → login → ritorno al pagamento; Alert sugli errori API |
 | B2 (#2) | ✅ | PR #3 | carrello svuotato al LOGOUT |
-| B3 (#13) | ⬜ | | ridotta: nascondere commenti e rating finti; versione completa in `Later` |
+| B3 (#13) | ✅ | fix/13-hide-ratings · 4155577 | rating finti nascosti finché non esistono commenti reali (8 dic) |
 | B4 (#15) | ⬜ | | ridotta: Personal info in sola lettura; PUT /users/me in `Later` |
-| B5 (#12) | ⬜ | | ridotta: nascondere Library; Purchase History → V11 |
-| B6 (#11) | ⬜ | | ridotta: nascondere la searchbar; ricerca in `Later` |
+| B5 (#12) | ✅ | fix/12-hide-library · 3b73fa4 | pagina Library e link nascosti (8 dic) |
+| B6 (#11) | ✅ | fix/11-hide-searchbar · ce1d467 | searchbar nascosta; V6 e parte di V10 in `Later` (8 dic) |
 | B7 (#16) | ⬜ | | validazione login/register |
-| B8 (#14) | ⬜ | | card cliccabili |
-| B9 (#10) | ⬜ | | footer, placeholder carta, testi in inglese |
+| B8 (#14) | ✅ | fix/13-hide-ratings · fabe637 | card della homepage cliccabili + card più compatte con bottone prezzo (8 dic) |
+| B9 (#10) | ✅ | fix/10-placeholder-texts · 6ed9b5a | footer definitivo, placeholder carta, messaggi "exactly 16/3 digits", avviso checkout demo, hero in inglese, rimossa la rotta Catalog segnaposto (8 dic) |
 | B10 | → V7 | | non bloccante: spinner dell'upload spostato nei visibili (V7) |
 | B11 (#4) | ⬜ | | ordine con carrello vuoto: guard su /payment + validazione backend (400). Sessione 2 |
 | B12 (#5) | ✅ | PR #8 | GET /orders/me + User entity come principal + refactor dei 3 service (7 dic) |
@@ -350,6 +350,7 @@ Aggiornato a ogni sessione (✅ fatto · 🔄 in corso · ⬜ da fare · ⚪ rin
 | B14 (#9) | ✅ | PR #8 · 1401db4 | `<App />` dentro `<PersistGate>`; issue aperta e chiusa l'8 dic citando la PR #8 |
 | B15 | ⚪ | | URL inesistenti → 500 invece di 404 (handler per `NoResourceFoundException`). Secondario: rinviato a `Later`, issue da aprire |
 | Banner | ✅ | fix/6-public-user-dto · 259f7de | banner rosso chiudibile sul risveglio di Render (~50 s), ricompare a ogni apertura |
+| Stile (#18 e altri) | ✅ | style/18-footer · fix/11 · fix/13 | fuori piano, fatti l'8 dic: footer (spaziature, colore, mobile), navbar (sfondo, ombre, allineamento carrello), hero responsive, pagina designer con foto 4:3 |
 | V1 | ⬜ | | Fill demo data |
 | V2 | ⬜ | | autocompilazione nome/email al pagamento |
 | V3–V10 | ⬜ | | stile e mobile (sessioni 5–6) |
