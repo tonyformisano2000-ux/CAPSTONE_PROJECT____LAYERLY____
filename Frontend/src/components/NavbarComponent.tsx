@@ -25,14 +25,17 @@ function NavbarComponent() {
 
   return (
     // il banner sta in public/: si usa con il percorso assoluto, Vite non lo elabora.
-    // "left center" tiene le strisce scure sotto il logo, che e' arancione.
+    // a sinistra restano le strisce scure, sotto il logo che e' arancione.
     // zIndex: senza, la hero (che viene dopo nel DOM) verrebbe disegnata sopra l'ombra
     <Navbar
       expand="lg"
       style={{
         backgroundImage: "url(/layerly-bg-banner.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "left center",
+        // 105% centrato invece di cover: taglia ~48px per lato dell'immagine originale,
+        // cosi' sparisce la linea crema a 2-12px dal bordo sinistro (si confondeva con
+        // il bianco del sito) e il bordo resta sulla striscia violetta
+        backgroundSize: "105% auto",
+        backgroundPosition: "center",
         boxShadow: "0 4px 12px rgba(0, 0, 0, 0.35)",
         zIndex: 10,
       }}
