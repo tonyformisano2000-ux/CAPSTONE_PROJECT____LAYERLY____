@@ -36,7 +36,7 @@ const InfoDetailComponent = ({ design }: DesignProp) => {
         Published on {published[1]}/{published[0]} by
         <Link
           to={`/designer/${design.designerId}`}
-          className="text-decoration-none d-inline-flex align-items-center gap-1"
+          className="detail-designer-link text-decoration-none d-inline-flex align-items-center gap-1"
         >
           {/* miniatura circolare del designer; icona segnaposto se non ha una foto */}
           <img

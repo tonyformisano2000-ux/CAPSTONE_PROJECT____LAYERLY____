@@ -61,6 +61,18 @@
   color: #495057; /* grigio scuro (gray-700 di Bootstrap): text-secondary era troppo chiaro */
 }
 
+/* link al designer nella pagina di dettaglio: arancione del sito, piu' scuro al passaggio */
+.detail-designer-link {
+  color: #e66f55;
+  font-weight: 600;
+  transition: color 0.2s ease-in-out;
+}
+
+.detail-designer-link:hover,
+.detail-designer-link:focus-visible {
+  color: #c4533b;
+}
+
 /* miniature della pagina di dettaglio (tablet e desktop): piccole, cosi' la foto grande
    ha piu' rilevanza. La selezionata si ingrandisce e prende un alone arancione,
    entrambi con una transizione graduale */
