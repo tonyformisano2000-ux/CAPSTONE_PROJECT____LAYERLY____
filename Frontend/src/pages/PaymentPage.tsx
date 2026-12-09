@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "../types/index";
 import { useNavigate } from "react-router";
-import apiFetch from "../api/apiClient";
+import apiFetch, { ApiError } from "../api/apiClient";
 import { emptyCartAction } from "../redux/actions";
 
 const paymentZod = z.object({
@@ -45,6 +45,9 @@ const PaymentPage = () => {
   const token = useSelector((state: RootState) => state.auth.token);
   const total = cart.reduce((sum, item) => sum + item.priceSnapshot, 0);
   const [paymentError, setPaymentError] = useState<string | null>(null);
+  // dopo un acquisto riuscito il carrello viene svuotato prima di andare alla
+  // conferma: senza questo flag il controllo "carrello vuoto" porterebbe a /cart
+  const [orderPlaced, setOrderPlaced] = useState(false);
   type PaymentFormData = z.infer<typeof paymentZod>;
   const {
     register,
@@ -62,6 +65,14 @@ const PaymentPage = () => {
     }
   }, [token, navigate]);
 
+  // anche con il carrello vuoto (es. /payment scritto a mano) non c'e' niente da
+  // pagare: si torna al carrello, che mostra "your cart is empty"
+  useEffect(() => {
+    if (token && cart.length === 0 && !orderPlaced) {
+      navigate("/cart", { replace: true });
+    }
+  }, [token, cart.length, orderPlaced, navigate]);
+
   // i dati del form non servono all'API: il pagamento e' simulato
   const onSubmit = async () => {
     setPaymentError(null);
@@ -74,18 +85,23 @@ const PaymentPage = () => {
         body: JSON.stringify({ designIds }),
       });
 
+      setOrderPlaced(true);
       dispatch(emptyCartAction());
       navigate("/orderConfirmation", { state: { items: orderedItems } });
     } catch (err) {
       console.error(err);
+      // 400 di validazione: il backend spiega il problema nel campo designIds
+      const cartMessage =
+        err instanceof ApiError ? err.fieldErrors?.designIds : undefined;
       setPaymentError(
-        err instanceof Error ? err.message : "Could not complete the payment",
+        cartMessage ??
+          (err instanceof Error ? err.message : "Could not complete the payment"),
       );
     }
   };
 
-  // evita di mostrare il form per un attimo prima del redirect
-  if (!token) return null;
+  // evita di mostrare il form per un attimo prima del redirect (login o carrello)
+  if (!token || (cart.length === 0 && !orderPlaced)) return null;
 
   return (
     <>
