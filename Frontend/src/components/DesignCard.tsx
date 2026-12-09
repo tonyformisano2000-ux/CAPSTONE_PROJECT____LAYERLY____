@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useRef } from "react";
 import "../generalCss.css";
 import type { Design, RootState } from "../types";
-import { addToCartAction } from "../redux/actions";
+import { addToCartAction, removeFromCartAction } from "../redux/actions";
 
 // proporzione della foto: fissa l'altezza della card, il testo a destra ci sta dentro
 const CARD_PHOTO_RATIO = "1 / 1";
@@ -117,19 +117,29 @@ const DesignCard = ({ design, showPublishDate = false }: DesignCardProps) => {
             {/* mt-auto: la riga in fondo alla card, a destra. z-2 su tutti i
                 pulsanti: stanno sopra lo stretched-link del titolo.
                 - non nel carrello: + (aggiunge) e prezzo (apre il dettaglio)
-                - nel carrello: un solo "Buy" che porta dritto al pagamento con
+                - nel carrello: - (toglie) e "Buy" che porta dritto al pagamento con
                   tutto il carrello. I controlli (login, carrello vuoto) sono gia'
                   in PaymentPage, quindi il flusso resta quello del checkout normale */}
             <div className="d-flex align-items-center justify-content-end gap-2 mt-auto">
               {isInCart ? (
-                <button
-                  type="button"
-                  className="btn btn-sm rounded-pill me-1 px-3 card-price-btn position-relative z-2"
-                  onClick={() => navigate("/payment")}
-                  aria-label={`Buy ${design.title} and the rest of your cart`}
-                >
-                  Buy
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="btn p-0 border-0 fs-4 lh-1 position-relative z-2"
+                    onClick={() => dispatch(removeFromCartAction(design.id))}
+                    aria-label={`Remove ${design.title} from cart`}
+                  >
+                    <i className="bi bi-dash-circle"></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm rounded-pill me-1 px-3 card-price-btn position-relative z-2"
+                    onClick={() => navigate("/payment")}
+                    aria-label={`Buy ${design.title} and the rest of your cart`}
+                  >
+                    Buy
+                  </button>
+                </>
               ) : (
                 <>
                   <button
