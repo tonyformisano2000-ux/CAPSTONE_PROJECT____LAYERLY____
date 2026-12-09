@@ -121,18 +121,25 @@ const CatalogComponent = () => {
                     {/* massimo 3 righe, e meno se manca spazio (il box si restringe, minHeight 0).
                         Se il testo e' tagliato (is-truncated) l'ultima riga visibile sfuma e,
                         passando sulla card, sparisce e compare la freccina (solo da md in su).
-                        La freccina e' solo un segnale: il clic apre il dettaglio */}
+                        La freccina e' solo un segnale: il clic apre il dettaglio.
+                        La freccina sta FUORI dal box con la maschera: dentro, la maschera
+                        che nasconde l'ultima riga cancellava anche lei */}
                     <div
-                      ref={(element) => {
-                        if (element) descriptionRefs.current.set(design.id, element);
-                        else descriptionRefs.current.delete(design.id);
-                      }}
-                      className={`card-description-box small position-relative overflow-hidden mt-2 mb-2 ${truncatedIds.has(design.id) ? "is-truncated" : ""}`}
+                      className="small position-relative d-flex flex-column mt-2 mb-2"
                       style={{ minHeight: 0 }}
                     >
-                      <Card.Text className="card-description mb-0">
-                        {design.description}
-                      </Card.Text>
+                      <div
+                        ref={(element) => {
+                          if (element) descriptionRefs.current.set(design.id, element);
+                          else descriptionRefs.current.delete(design.id);
+                        }}
+                        className={`card-description-box overflow-hidden ${truncatedIds.has(design.id) ? "is-truncated" : ""}`}
+                        style={{ minHeight: 0 }}
+                      >
+                        <Card.Text className="card-description mb-0">
+                          {design.description}
+                        </Card.Text>
+                      </div>
                       {truncatedIds.has(design.id) && (
                         <i className="bi bi-chevron-down card-more-arrow d-none d-md-block position-absolute bottom-0 start-50 translate-middle-x lh-1"></i>
                       )}
