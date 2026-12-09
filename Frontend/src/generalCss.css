@@ -117,6 +117,8 @@
 /* freccina "c'e' altro": solo segnale visivo, il clic passa allo stretched-link.
    Su mobile e' nascosta con d-none (in CatalogComponent) */
 .card-more-arrow {
+  color: #e66f55; /* arancione del sito: in grigio sul bianco non si notava */
+  -webkit-text-stroke: 0.6px currentColor; /* un po' piu' grassa */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease-in-out;
