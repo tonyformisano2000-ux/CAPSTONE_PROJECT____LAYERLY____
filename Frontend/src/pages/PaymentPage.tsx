@@ -106,7 +106,10 @@ const PaymentPage = () => {
 
   return (
     <>
-      <Container>
+      {/* stessi margini della pagina di dettaglio: mt-3 su mobile e tablet, mt-5 su
+          desktop, dove con i 3rem di pb-5 del <main> il contenuto e' centrato tra
+          navbar e footer (prima non aveva margine sopra ed era spostato in alto) */}
+      <Container className="mt-3 mt-lg-5">
         <Row>
           <Col className="col-6">
             <h1 className="text-center">Payment page</h1>
