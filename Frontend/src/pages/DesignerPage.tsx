@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { Container, Row, Col, Badge } from "react-bootstrap";
-import { useParams, Link } from "react-router";
+import { Container, Row, Badge } from "react-bootstrap";
+import { useParams } from "react-router";
 import apiFetch, { ApiError } from "../api/apiClient";
 import type { Design, PublicUser } from "../types";
 import defaultAvatar from "../assets/Sample_User_Icon.png";
 import LoadingSpinner from "../components/LoadingSpinner";
+import DesignCard from "../components/DesignCard";
 
 const DesignerPage = () => {
   const { id } = useParams();
@@ -119,31 +120,10 @@ const DesignerPage = () => {
         ) : designerDesigns.length === 0 ? (
           <p className="text-muted">No designs published yet.</p>
         ) : (
-          <Row className="g-3">
+          // stesse card della homepage, con la data di pubblicazione al posto del designer
+          <Row>
             {designerDesigns.map((design) => (
-              <Col key={design.id} xs={6} md={4} lg={3}>
-                <Link
-                  to={`/details/${design.id}`}
-                  className="text-decoration-none text-reset"
-                >
-                  <div className="border rounded overflow-hidden h-100">
-                    <img
-                      src={design.photoUrls[0]}
-                      alt={design.title}
-                      className="w-100 object-fit-cover"
-                      // cornice 4:3 (orizzontale): l'altezza segue la larghezza della card,
-                      // invece dei 100px fissi che su desktop diventavano una striscia
-                      style={{ aspectRatio: "4 / 3" }}
-                    />
-                    <div className="p-2">
-                      {/* rating e icona commenti nascosti finche' i commenti non sono reali (Later) */}
-                      <p className="fw-medium mb-0 text-truncate">
-                        {design.title}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </Col>
+              <DesignCard key={design.id} design={design} showPublishDate />
             ))}
           </Row>
         )}
