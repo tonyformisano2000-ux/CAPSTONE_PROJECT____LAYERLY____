@@ -87,6 +87,10 @@ public class AuthService {
         dto.setRole(user.getRole().name());
         // serve al frontend per mostrare subito l'avatar dopo login/registrazione
         dto.setProfilePhotoUrl(user.getProfilePhotoUrl());
+        // stessi campi di UserService.toResponse: la pagina Personal info li mostra
+        dto.setBackgroundPhotoUrl(user.getBackgroundPhotoUrl());
+        dto.setLocation(user.getLocation());
+        dto.setDesignerLevel(user.getDesignerLevel() != null ? user.getDesignerLevel().name() : null);
         return dto;
     }
 }
