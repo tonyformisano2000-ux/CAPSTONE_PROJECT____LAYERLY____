@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { useState, useEffect, useRef } from "react";
 import apiFetch from "../../api/apiClient";
 import type { Design } from "../../types";
+import LoadingSpinner from "../LoadingSpinner";
 
 // proporzione della foto: fissa l'altezza della card, il testo a destra ci sta dentro
 const CARD_PHOTO_RATIO = "1 / 1";
@@ -15,7 +16,9 @@ const CARD_PHOTO_RATIO = "1 / 1";
 const CatalogComponent = () => {
   const dispatch = useDispatch();
   const inTheCart = useSelector((state: RootState) => state.cart.content);
-  const [designs, setDesigns] = useState<Design[]>([]);
+  // null = ancora in caricamento (diverso da [] = nessun design)
+  const [designs, setDesigns] = useState<Design[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
   // descrizioni tagliate dalle 3 righe: solo queste hanno sfumatura e freccina
   const descriptionRefs = useRef(new Map<string, HTMLElement>());
   const [truncatedIds, setTruncatedIds] = useState<Set<string>>(new Set());
@@ -23,7 +26,10 @@ const CatalogComponent = () => {
   useEffect(() => {
     apiFetch("/designs")
       .then(setDesigns)
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setLoadError(true);
+      });
   }, []);
 
   // il ResizeObserver scatta subito dopo observe() e a ogni cambio di dimensione del
@@ -41,6 +47,25 @@ const CatalogComponent = () => {
     descriptionRefs.current.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [designs]);
+
+  // prima la sezione restava semplicemente vuota mentre i design erano in arrivo
+  if (loadError) {
+    return (
+      <Container className="my-3">
+        <p className="text-muted">Could not load the designs. Please try again later.</p>
+      </Container>
+    );
+  }
+  if (designs === null) {
+    return <LoadingSpinner label="Loading designs..." />;
+  }
+  if (designs.length === 0) {
+    return (
+      <Container className="my-3">
+        <p className="text-muted">No designs published yet.</p>
+      </Container>
+    );
+  }
 
   return (
     <Container className="my-3">

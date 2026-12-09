@@ -1,21 +1,32 @@
 import { useState, useEffect } from "react";
 import { Container, Row, Col, Badge } from "react-bootstrap";
 import { useParams, Link } from "react-router";
-import apiFetch from "../api/apiClient";
+import apiFetch, { ApiError } from "../api/apiClient";
 import type { Design, PublicUser } from "../types";
 import defaultAvatar from "../assets/Sample_User_Icon.png";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const DesignerPage = () => {
   const { id } = useParams();
   const [designer, setDesigner] = useState<PublicUser | null>(null);
-  const [designerDesigns, setDesignerDesigns] = useState<Design[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // null = design ancora in caricamento (diverso da [] = nessun design pubblicato)
+  const [designerDesigns, setDesignerDesigns] = useState<Design[] | null>(null);
+  const [designsError, setDesignsError] = useState(false);
 
   useEffect(() => {
     if (!id) return;
 
     apiFetch(`/users/${id}`)
       .then(setDesigner)
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setLoadError(
+          err instanceof ApiError && err.status === 404
+            ? "Designer not found."
+            : "Could not load this designer. Please try again later.",
+        );
+      });
 
     apiFetch("/designs")
       .then((allDesigns: Design[]) => {
@@ -26,15 +37,22 @@ const DesignerPage = () => {
           .slice(0, 6);
         setDesignerDesigns(filtered);
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setDesignsError(true);
+      });
   }, [id]);
 
-  if (!designer) {
+  if (loadError) {
     return (
       <Container className="mt-5">
-        <h1>Designer not found</h1>
+        <h1 className="h3">{loadError}</h1>
       </Container>
     );
+  }
+  // prima mostrava subito "Designer not found" mentre i dati erano ancora in arrivo
+  if (!designer) {
+    return <LoadingSpinner label="Loading designer..." />;
   }
 
   return (
@@ -94,7 +112,11 @@ const DesignerPage = () => {
       <Container className="my-4">
         <h2 className="h3 fw-semibold mb-3">Published designs</h2>
 
-        {designerDesigns.length === 0 ? (
+        {designsError ? (
+          <p className="text-muted">Could not load the designs. Please try again later.</p>
+        ) : designerDesigns === null ? (
+          <LoadingSpinner label="Loading designs..." />
+        ) : designerDesigns.length === 0 ? (
           <p className="text-muted">No designs published yet.</p>
         ) : (
           <Row className="g-3">

@@ -9,6 +9,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import apiFetch, { apiUpload } from "../api/apiClient";
 import type { RootState, Order, Design } from "../types";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 type ProfileSection = "info" | "publish" | "history";
 
@@ -28,10 +29,13 @@ const ProfilePage = () => {
   const currentUser = useSelector((state: RootState) => state.auth.user);
   const [section, setSection] = useState<ProfileSection>("info");
   const [photos, setPhotos] = useState<File[]>([]);
-  const [orders, setOrders] = useState<Order[]>([]);
+  // null = ancora in caricamento (diverso da [] = nessun ordine / nessun design)
+  const [orders, setOrders] = useState<Order[] | null>(null);
+  const [ordersError, setOrdersError] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
-  const [myDesigns, setMyDesigns] = useState<Design[]>([]);
+  const [myDesigns, setMyDesigns] = useState<Design[] | null>(null);
+  const [myDesignsError, setMyDesignsError] = useState(false);
   const [showPublishForm, setShowPublishForm] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const isDesigner = currentUser?.role === "DESIGNER";
@@ -82,7 +86,10 @@ const ProfilePage = () => {
     // il backend ricava l'utente dal token: nessun id nell'URL
     apiFetch("/orders/me")
       .then(setOrders)
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setOrdersError(true);
+      });
   }, [currentUser]);
 
   // designerId arriva come numero dal backend mentre in AuthState l'id e' una
@@ -97,7 +104,10 @@ const ProfilePage = () => {
           ),
         );
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setMyDesignsError(true);
+      });
   }, [currentUser]);
 
   useEffect(() => {
@@ -110,7 +120,7 @@ const ProfilePage = () => {
     try {
       setDeletingId(design.id);
       await apiFetch(`/designs/${design.id}`, { method: "DELETE" });
-      setMyDesigns((current) => current.filter((d) => d.id !== design.id));
+      setMyDesigns((current) => current?.filter((d) => d.id !== design.id) ?? null);
     } catch (err) {
       console.error(err);
       alert(
@@ -363,7 +373,15 @@ const ProfilePage = () => {
                   </div>
                 </Col>
 
-                {myDesigns.map((design) => (
+                {myDesignsError ? (
+                  <Col xs={12} md={8} lg={9} className="d-flex align-items-center">
+                    <p className="text-muted mb-0">Could not load your designs. Please try again later.</p>
+                  </Col>
+                ) : myDesigns === null ? (
+                  <Col xs={12} md={8} lg={9}>
+                    <LoadingSpinner label="Loading your designs..." />
+                  </Col>
+                ) : myDesigns.map((design) => (
                   <Col key={design.id} xs={6} md={4} lg={3}>
                     <div className="border rounded overflow-hidden h-100 d-flex flex-column">
                       <img
@@ -528,7 +546,11 @@ const ProfilePage = () => {
           {section === "history" && (
             <>
               <h2 className="h4 mb-3">Purchase history</h2>
-              {orders.length === 0 ? (
+              {ordersError ? (
+                <p className="text-muted">Could not load your purchases. Please try again later.</p>
+              ) : orders === null ? (
+                <LoadingSpinner label="Loading your purchases..." />
+              ) : orders.length === 0 ? (
                 <p className="text-muted">No purchases yet.</p>
               ) : (
                 orders.map((order) => (
