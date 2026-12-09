@@ -78,13 +78,18 @@ const CatalogComponent = () => {
             >
               <Row className="g-0">
                 <Col xs={6}>
-                  {/* la proporzione fissa della foto decide l'altezza di tutta la card */}
-                  <Card.Img
-                    src={design.photoUrls[0]}
-                    alt={design.title}
-                    className="w-100 object-fit-cover rounded"
-                    style={{ aspectRatio: CARD_PHOTO_RATIO }}
-                  />
+                  {/* la proporzione fissa della foto decide l'altezza di tutta la card.
+                      Link a parte: lo stretched-link del prezzo copre solo Card.Body
+                      (e' position: absolute), quindi da solo non rendeva cliccabile la foto.
+                      tabIndex -1: da tastiera basta il link del prezzo, senza doppioni */}
+                  <Link to={`/details/${design.id}`} tabIndex={-1} aria-hidden="true">
+                    <Card.Img
+                      src={design.photoUrls[0]}
+                      alt={design.title}
+                      className="w-100 object-fit-cover rounded"
+                      style={{ aspectRatio: CARD_PHOTO_RATIO }}
+                    />
+                  </Link>
                 </Col>
                 <Col xs={6} className="position-relative">
                   {/* contenuto in absolute a tutta altezza: la colonna prende l'altezza
