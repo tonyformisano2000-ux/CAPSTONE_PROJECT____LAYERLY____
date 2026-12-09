@@ -57,6 +57,7 @@ public class DesignService {
         dto.setPublishedAt(design.getPublishedAt());
         dto.setDesignerId(design.getDesigner().getId());
         dto.setDesignerName(design.getDesigner().getFirstName() + " " + design.getDesigner().getLastName());
+        dto.setDesignerPhotoUrl(design.getDesigner().getProfilePhotoUrl());
         dto.setTechnology(design.getTechnology());
         dto.setStlFileUrl(design.getStlFileUrl());
         dto.setDescription(design.getDescription());

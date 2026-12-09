@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCartAction, removeFromCartAction } from "../../redux/actions";
 import "../../generalCss.css";
 import { designTitleSizeClass } from "../../constants";
+import defaultAvatar from "../../assets/Sample_User_Icon.png";
 
 interface DesignProp {
   design: Design;
@@ -31,9 +32,19 @@ const InfoDetailComponent = ({ design }: DesignProp) => {
       {/* rating nascosto finche' non viene calcolato dai commenti reali (Later).
           Testo e link nello stesso paragrafo: prima erano un h6 e un link con
           dimensioni diverse, quindi disallineati */}
-      <p className="small text-muted mb-4">
-        Published on {published[1]}/{published[0]} by{" "}
-        <Link to={`/designer/${design.designerId}`} className="text-decoration-none">
+      <p className="small text-muted mb-4 d-flex align-items-center flex-wrap gap-1">
+        Published on {published[1]}/{published[0]} by
+        <Link
+          to={`/designer/${design.designerId}`}
+          className="text-decoration-none d-inline-flex align-items-center gap-1"
+        >
+          {/* miniatura circolare del designer; icona segnaposto se non ha una foto */}
+          <img
+            src={design.designerPhotoUrl || defaultAvatar}
+            alt=""
+            className="rounded-circle object-fit-cover border"
+            style={{ width: "24px", height: "24px" }}
+          />
           {design.designerName}
         </Link>
       </p>
