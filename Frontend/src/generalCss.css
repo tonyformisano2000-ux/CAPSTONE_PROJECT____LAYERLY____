@@ -61,8 +61,8 @@
   color: #495057; /* grigio scuro (gray-700 di Bootstrap): text-secondary era troppo chiaro */
 }
 
-/* freccia "torna indietro" (BackButton): grigia a riposo, arancione con una leggera
-   ombra grigia al passaggio. .btn.back-btn per vincere su Bootstrap (caricato dopo).
+/* freccia "torna indietro" (BackButton): grigia a riposo, arancione con un alone
+   arancione al passaggio. .btn.back-btn per vincere su Bootstrap (caricato dopo).
    Posizione: poco staccata dal bordo sinistro dello schermo e dalla navbar */
 .btn.back-btn {
   top: 1rem;
@@ -82,7 +82,7 @@
 .btn.back-btn:hover,
 .btn.back-btn:focus-visible {
   color: #e66f55;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 8px rgba(230, 111, 85, 0.55); /* alone arancione, come le altre selezioni */
 }
 
 /* link al designer nella pagina di dettaglio: arancione del sito, piu' scuro al passaggio */
