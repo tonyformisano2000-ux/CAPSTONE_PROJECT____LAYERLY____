@@ -47,6 +47,7 @@ export interface Design {
   price: number;
   tags: string[];
   designerName: string;
+  designerPhotoUrl?: string; // null se il designer non ha una foto profilo
 }
 
 export interface Comment {

@@ -55,6 +55,41 @@
   transition: background-color 0.25s ease-in-out;
 }
 
+/* descrizione nella pagina di dettaglio: mantiene gli a capo scritti dal designer */
+.detail-description {
+  white-space: pre-line;
+  color: #495057; /* grigio scuro (gray-700 di Bootstrap): text-secondary era troppo chiaro */
+}
+
+/* link al designer nella pagina di dettaglio: arancione del sito, piu' scuro al passaggio */
+.detail-designer-link {
+  color: #e66f55;
+  font-weight: 600;
+  transition: color 0.2s ease-in-out;
+}
+
+.detail-designer-link:hover,
+.detail-designer-link:focus-visible {
+  color: #c4533b;
+}
+
+/* miniature della pagina di dettaglio (tablet e desktop): piccole, cosi' la foto grande
+   ha piu' rilevanza. La selezionata si ingrandisce e prende un alone arancione,
+   entrambi con una transizione graduale */
+.detail-thumb {
+  width: 85px;
+  height: 85px;
+  background: none;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.detail-thumb.is-selected {
+  transform: scale(1.15);
+  box-shadow: 0 0 12px 3px rgba(230, 111, 85, 0.75);
+}
+
 /* freccina "c'e' altro": solo segnale visivo, il clic passa allo stretched-link.
    Su mobile e' nascosta con d-none (in CatalogComponent) */
 .card-more-arrow {

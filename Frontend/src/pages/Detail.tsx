@@ -35,12 +35,17 @@ const Detail = () => {
     return <LoadingSpinner label="Loading design..." />;
   }
   return (
-    <Container className="my-4">
+    // Layout: mobile = carosello + info sotto; tablet (md) = foto con miniature e
+    // info sotto; desktop (lg) = foto e info affiancate.
+    // mt-3 fino a lg: su mobile e tablet la pagina e' lunga e il footer non si vede
+    // insieme alla navbar, quindi la simmetria non serve e 3rem sotto la navbar erano troppi.
+    // mt-lg-5 su desktop: sotto bastano i 3rem di pb-5 del <main> (App.tsx), cosi' e' simmetrico
+    <Container className="mt-3 mt-lg-5">
       <Row>
-        <Col md="6">
+        <Col lg="6">
           <PhotoComponent design={design} />
         </Col>
-        <Col md="6">
+        <Col lg="6">
           <InfoDetailComponent design={design} />
         </Col>
       </Row>

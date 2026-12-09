@@ -19,6 +19,7 @@ public class DesignResponseDTO {
     private LocalDateTime publishedAt;
     private Long designerId;
     private String designerName; // comodo per il frontend, evita un secondo fetch
+    private String designerPhotoUrl; // miniatura del designer nella pagina di dettaglio
     private String technology;
     private String stlFileUrl;
     private String description;
