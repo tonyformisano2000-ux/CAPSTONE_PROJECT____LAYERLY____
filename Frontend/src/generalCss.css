@@ -55,6 +55,11 @@
   transition: background-color 0.25s ease-in-out;
 }
 
+/* descrizione nella pagina di dettaglio: mantiene gli a capo scritti dal designer */
+.detail-description {
+  white-space: pre-line;
+}
+
 /* miniature della pagina di dettaglio (desktop): piccole, cosi' la foto grande
    ha piu' rilevanza. La selezionata si ingrandisce e prende un alone arancione,
    entrambi con una transizione graduale */
