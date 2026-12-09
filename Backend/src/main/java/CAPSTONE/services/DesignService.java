@@ -5,6 +5,7 @@ import CAPSTONE.entities.Design;
 import CAPSTONE.entities.User;
 import CAPSTONE.exceptions.ConflictException;
 import CAPSTONE.exceptions.ForbiddenOperationException;
+import CAPSTONE.exceptions.InvalidInputException;
 import CAPSTONE.exceptions.ResourceNotFoundException;
 import CAPSTONE.repositories.DesignRepository;
 import CAPSTONE.repositories.OrderItemRepository;
@@ -17,6 +18,11 @@ import java.util.List;
 
 @Service
 public class DesignService {
+
+    // stessi limiti del frontend (constants.ts): il titolo non deve rompere il layout
+    // della pagina di dettaglio, la descrizione resta leggibile
+    public static final int TITLE_MAX_LENGTH = 60;
+    public static final int DESCRIPTION_MAX_LENGTH = 1000;
 
     @Autowired
     private DesignRepository designRepository;
@@ -70,6 +76,17 @@ public class DesignService {
 
     public DesignResponseDTO createDesign(User designer, String title, String subtitle, String technology,
                                           String description, Double price, List<MultipartFile> photos) {
+        // controllo prima dell'upload: con dati non validi non si caricano foto su Cloudinary
+        if (title == null || title.isBlank()) {
+            throw new InvalidInputException("Title is required");
+        }
+        if (title.trim().length() > TITLE_MAX_LENGTH) {
+            throw new InvalidInputException("Title can be at most " + TITLE_MAX_LENGTH + " characters");
+        }
+        if (description != null && description.trim().length() > DESCRIPTION_MAX_LENGTH) {
+            throw new InvalidInputException("Description can be at most " + DESCRIPTION_MAX_LENGTH + " characters");
+        }
+
         List<String> uploadedUrls = photos.stream()
                 .map(cloudinaryService::uploadImage)
                 .toList();

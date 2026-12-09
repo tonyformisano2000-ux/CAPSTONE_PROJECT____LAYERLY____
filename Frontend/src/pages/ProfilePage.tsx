@@ -1,6 +1,6 @@
 import { Container, Row, Col, Form, Button, Image, Badge } from "react-bootstrap";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router";
 import { userUpdatedAction } from "../redux/actions/authActions";
@@ -10,14 +10,26 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import apiFetch, { apiUpload } from "../api/apiClient";
 import type { RootState, Order, Design } from "../types";
 import LoadingSpinner from "../components/LoadingSpinner";
+import { DESIGN_DESCRIPTION_MAX_LENGTH, DESIGN_TITLE_MAX_LENGTH } from "../constants";
 
 type ProfileSection = "info" | "publish" | "history";
 
 const MAX_PHOTOS = 8;
 
 const publishSchema = z.object({
-  title: z.string().trim().min(2, "Title is required"),
-  description: z.string().trim().optional(),
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title is required")
+    .max(DESIGN_TITLE_MAX_LENGTH, `Title can be at most ${DESIGN_TITLE_MAX_LENGTH} characters`),
+  description: z
+    .string()
+    .trim()
+    .max(
+      DESIGN_DESCRIPTION_MAX_LENGTH,
+      `Description can be at most ${DESIGN_DESCRIPTION_MAX_LENGTH} characters`,
+    )
+    .optional(),
   technology: z.string().trim().min(2, "Technology is required"),
   price: z
     .number({ error: "Price is required" })
@@ -76,10 +88,15 @@ const ProfilePage = () => {
     register: registerPublish,
     handleSubmit: handleSubmitPublish,
     reset: resetPublish,
+    control: publishControl,
     formState: { errors: publishErrors },
   } = useForm<PublishFormData>({
     resolver: zodResolver(publishSchema),
   });
+  // useWatch invece di watch(): watch non e' compatibile con il React Compiler
+  const publishTitle = useWatch({ control: publishControl, name: "title" }) ?? "";
+  const publishDescription =
+    useWatch({ control: publishControl, name: "description" }) ?? "";
 
   useEffect(() => {
     if (!currentUser) return;
@@ -482,10 +499,16 @@ const ProfilePage = () => {
               >
                 <Form.Group className="mb-3" controlId="title">
                   <Form.Label>Title</Form.Label>
+                  {/* maxLength blocca la digitazione oltre il limite; zod e il backend
+                      controllano comunque (es. testo incollato o chiamate dirette all'API) */}
                   <Form.Control
                     {...registerPublish("title")}
+                    maxLength={DESIGN_TITLE_MAX_LENGTH}
                     isInvalid={!!publishErrors.title}
                   />
+                  <Form.Text className="text-muted d-block text-end">
+                    {publishTitle.length}/{DESIGN_TITLE_MAX_LENGTH}
+                  </Form.Text>
                   <Form.Control.Feedback type="invalid">
                     {publishErrors.title?.message}
                   </Form.Control.Feedback>
@@ -496,7 +519,15 @@ const ProfilePage = () => {
                     as="textarea"
                     rows={3}
                     {...registerPublish("description")}
+                    maxLength={DESIGN_DESCRIPTION_MAX_LENGTH}
+                    isInvalid={!!publishErrors.description}
                   />
+                  <Form.Text className="text-muted d-block text-end">
+                    {publishDescription.length}/{DESIGN_DESCRIPTION_MAX_LENGTH}
+                  </Form.Text>
+                  <Form.Control.Feedback type="invalid">
+                    {publishErrors.description?.message}
+                  </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="technology">
                   <Form.Label>Technology</Form.Label>

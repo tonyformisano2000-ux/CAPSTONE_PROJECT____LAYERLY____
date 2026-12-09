@@ -9,7 +9,7 @@ interface DesignProp {
 }
 
 // dimensione del titolo in base alla lunghezza: un titolo lungo (max 60 caratteri,
-// vedi TITLE_MAX_LENGTH) non deve mai occupare piu' di 2-3 righe del layout
+// vedi DESIGN_TITLE_MAX_LENGTH in constants.ts) non deve mai occupare piu' di 2-3 righe
 const titleSizeClass = (title: string) => {
   if (title.length <= 20) return "display-6";
   if (title.length <= 40) return "h2";
